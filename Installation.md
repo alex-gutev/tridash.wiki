@@ -4,7 +4,8 @@
 
 The following build instructions are for Unix-like systems (Linux and
 Mac Os X/macOS) only. Build instructions specifically for windows will
-follow. For now use Cygwin or MinGW to build on Windows.
+follow. For now use [Cygwin](https://www.cygwin.com) or
+[MinGW](http://www.mingw.org) to build on Windows.
 
 1. Install a Common Lisp compiler, [SBCL](www.sbcl.org)
    and [CCL](ccl.clozure.com) are supported.
@@ -46,6 +47,8 @@ follow. For now use Cygwin or MinGW to build on Windows.
     `/usr/local/lib/tridash/modules`.
 
 	_Other prefixes are not yet supported_.
+
+### Uninstall
 
 The Tridash compiler can be removed from your system by running the
 following command in the directory where the repository was cloned:
