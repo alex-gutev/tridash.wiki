@@ -1,5 +1,26 @@
 # Installation
 
+## Binaries
+
+Prebuilt binaries are available for x86_64 Linux and Mac OS X/macOS at
+<https://github.com/alex-gutev/tridash/releases/latest>.
+
+1. Download the tarball for your operating system:
+   - `linux_x86_64.tar.gz` for Linux
+   - `darwin_x86_64.tar.gz` for Mac OS X/macOS.
+
+2. Unpack the tarball to a directory of your choice.
+
+3. Navigate to the directory, where the tarball was unpacked, in the
+   terminal.
+
+4. Run `make install`. This will copy the `tridashc` executable to
+   `/usr/local/bin` and the `modules` directory to
+   `/usr/local/lib/tridash/modules`.
+
+To uninstall navigate to the directory where the tarball was unpacked
+and run `make uninstall`.
+
 ## Building from source
 
 The following build instructions are for Unix-like systems (Linux and
