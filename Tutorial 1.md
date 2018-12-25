@@ -209,7 +209,7 @@ identifier given to the HTML file in the `sources` list. If the `type`
 and `node-name` options are omitted a raw JavaScript file, containing
 the compiled node definitions, is created instead.
 
-[build-command](#### Build Command)
+#### Build Command
 
 To build the example run the following command in the directory of the
 `build.yml` file:
