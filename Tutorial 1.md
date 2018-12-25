@@ -144,7 +144,7 @@ directly below the prompt. Let's try it out to see if it works.
 
 **Note:** Node's referencing HTML elements can have any identifier, as
 long as it matches the ID of an HTML element, not just an identifier
-which has the element's tag name as a prefix. The prefix's `input-`
+which has the element's tag name as a prefix. The prefixes `input-`
 and `span-` were only added for clarity.
 
 ### Building
