@@ -250,4 +250,35 @@ the `name` node is updated to the text entered in the field, and the
 state of `span` element is updated to match the state of the `name`
 node.
 
+## Inline Node Declarations
+
+The above example can be implemented more succinctly by specifying the
+bindings inline.
+
+```html
+<!doctype html>
+<html>
+    <head>
+        <title>Hello Node</title>
+    </head>
+    <body>
+        <h1>Tutorial 1: Hello Node</h1>
+        <label>Enter your name: <input value="<% name %>"/></label>
+        <p>Hello: <% name %></p>
+    </body>
+</html>
+```
+
+Inline node declarations are placed between the `<%` and `%>`
+delimiters. If placed within an attribute of an element, an implicit
+two-way binding is established between the element's attribute and the
+node, appearing in the declaration. If placed within the contents of
+an HTML element, an HTML tag is placed, in the location of the node
+declaration, which is implicitly bound to the node appearing within
+the declaration.
+
+With inline node declarations it is not necessary to give the HTML
+elements unique ID's unless they will be referred to from within
+Tridash code. In the above example they have been omitted.
+
 _More tutorials will follow shortly._
