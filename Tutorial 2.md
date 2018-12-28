@@ -176,12 +176,12 @@ Now try changing some of the amounts allocated:
 Notice that the total amount allocated is automatically recomputed and
 the new total is displayed next to "Total: ".
 
-#### Inline Functors
+### Inline Functors
 
-The above example can be implemented more succinctly by replacing the
-`total` node with `food + electricity + water` in the inline node
-declaration within the `value` attribute of the `input` element next
-to "Total: ".
+The app built in this tutorial example can be implemented more
+succinctly by replacing the `total` node with `food + electricity +
+water` in the inline node declaration within the `value` attribute of
+the `input` element next to "Total: ".
 
 ```html
 <p><label><strong>Total:</strong> <input value="<% food + electricity + water %>" readonly></label></p>
