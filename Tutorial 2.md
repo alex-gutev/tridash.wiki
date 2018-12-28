@@ -74,7 +74,7 @@ functor node consists of an operator applied to zero or more
 arguments. A binding is established between each of the arguments and
 the functor node. Whenever the value of one of the arguments changes,
 the value of the functor node is updated to the result of the
-evaluation of the expression: 
+evaluation of the expression:
 
 ```
 operator(argument1, argument2, ...)
@@ -103,22 +103,30 @@ all the operators from the `core` module into the current module,
 _more on modules later_. The only operator we use from the `core`
 module is the addition `+` operator.
 
-The line `food + electricity + water -> total`<sup>1</sup> is in effect
+The line `food + electricity + water -> total` is in effect
 responsible for computing the total amount allocated and displaying it
 in the "Total: " field. Lets break it down bit by bit.
 
 A binding is established between the node `food + electricity + water`
 and the node `total`. The former is a functor node with the `+`
-operator. The `+` operator is an infix operator, which simply means
-that the declaration is transformed to the prefix notation `+(+(food,
-electricity), water)`. The infix and prefix notations are equivalent
-and either one can be specified in the source file, provided the
-operator is registered as an infix operator (_more on this
-later_). The `+` operator computes, you guessed it, the sum of the
-values of its argument nodes. The first argument is the functor node
-`+(food, electricity)` which computes the sum of the amount allocated
-to `food` and `electricity`, and the second argument is `water`, thus
-the functor node computes the total sum.
+operator.
+
+The `+` operator is an infix operator, which means it can be placed
+between its two arguments (infix notation), instead of being placed
+before its arguments (prefix notation). The spaces between the infix
+`+` operator and its argument nodes are mandatory as
+`food+electricity+water` is a valid node identifier and is thus
+interpreted as a simple node. The infix notation is transformed to the
+prefix notation `+(+(food, electricity), water)`. Both notations are
+equivalent and either one can be written in the source file, provided
+the operator is registered as an infix operator (_more on this
+later_).
+
+The `+` operator computes, you guessed it, the sum of the values of
+its argument nodes. The first argument is the functor node `+(food,
+electricity)` which computes the sum of the amount allocated to `food`
+and `electricity`, and the second argument is `water`, thus the
+functor node computes the total sum.
 
 The total sum is bound to the `total` node which, recall, is bound to
 the text field displaying the total amount allocated to all
@@ -187,4 +195,3 @@ of the argument nodes changes the function is re-evaluated to compute
 the new value of the node.
 
 _More tutorials will follow shortly_
-
