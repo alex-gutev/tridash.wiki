@@ -103,7 +103,7 @@ all the operators from the `core` module into the current module,
 _more on modules later_. The only operator we use from the `core`
 module is the addition `+` operator.
 
-The line `food + electricity + water -> total` is in effect
+The line `food + electricity + water -> total`<sup>1</sup> is in effect
 responsible for computing the total amount allocated and displaying it
 in the "Total: " field. Lets break it down bit by bit.
 
@@ -168,6 +168,17 @@ Now try changing some of the amounts allocated:
 Notice that the total amount allocated is automatically recomputed and
 the new total is displayed next to "Total: ".
 
+#### Inline Functors
+
+The above example can be implemented more succinctly by replacing the
+`total` node with `food + electricity + water` in the inline node
+declaration within the `value` attribute of the `input` element next
+to "Total: ".
+
+```html
+<p><label><strong>Total:</strong> <input value="<% food + electricity + water %>" readonly></label></p>
+```
+
 ## Summary
 
 In this tutorial you learned how to create bindings involving a
@@ -176,3 +187,4 @@ of the argument nodes changes the function is re-evaluated to compute
 the new value of the node.
 
 _More tutorials will follow shortly_
+
