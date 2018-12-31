@@ -14,10 +14,10 @@ Visit [Installation](Installation) for installation instructions.
 ### Tutorials
 
 1. [Hello Node][hello]
-2. [Simple Budget App][simple-budget-app]
+2. [Functional Bindings][functional-bindings]
 
 [hello]: <./Tutorial 1>
-[simple-budget-app]: <./Tutorial 2>
+[functional-bindings]: <./Tutorial 2>
 
 ## Status
 
@@ -26,4 +26,4 @@ be suitable for small projects. It is far from complete and there are
 many more ideas which are yet to be implemented.
 
 Currently only a backend for JavaScript has been implemented, but
-other backends are eventually planned.
+other backends are planned.

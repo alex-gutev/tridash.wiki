@@ -5,10 +5,10 @@
 
 # Tutorials
 1. [Hello Node][hello]
-2. [Simple Budget App][simple-budget-app]
+2. [Functional Bindings][functional-bindings]
 
 [install-bin]: <./Installation#binaries>
 [install-source]: <./Installation#building-from-source>
 
 [hello]: <./Tutorial 1>
-[simple-budget-app]: <./Tutorial 2>
+[functional-bindings]: <./Tutorial 2>
