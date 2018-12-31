@@ -68,9 +68,9 @@ amount allocated. Each field is bound, using inline node declarations,
 to the nodes `int(food)`, `int(electricity)`, `int(water)` and `total`
 respectively.
 
-The `total` node is a simple node, similar to the seen in the previous
-tutorial. The remaining nodes are examples of `functor` nodes. A
-functor node consists of an operator applied to zero or more
+The `total` node is a simple node, similar to the nodes seen in the
+previous tutorial. The remaining nodes are examples of `functor`
+nodes. A functor node consists of an operator applied to zero or more
 arguments. A binding is established between each of the arguments and
 the functor node. Whenever the value of one of the arguments changes,
 the value of the functor node is updated to the result of the
@@ -116,7 +116,7 @@ between its two arguments (infix notation), instead of being placed
 before its arguments (prefix notation). The spaces between the infix
 `+` operator and its argument nodes are mandatory as
 `food+electricity+water` is a valid node identifier and is thus
-interpreted as a simple node. The infix notation is transformed to the
+interpreted as a single node. The infix notation is transformed to the
 prefix notation `+(+(food, electricity), water)`. Both notations are
 equivalent and either one can be written in the source file, provided
 the operator is registered as an infix operator (_more on this
@@ -153,7 +153,8 @@ budget-app:
 ```
 
 *Nothing much has changed in the build file since the last tutorial
-other than the app name and path to the HTML UI file.*
+other than the app name and path to the source HTML UI file, and the
+output file.*
 
 Run the build command:
 
@@ -168,6 +169,10 @@ numbers in the text fields:
 
 Notice that the total is computed and displayed in the text field next
 to "Total: ".
+
+_Until you enter a number in all fields you will see the output `NaN`,
+in the text field next to "Total: ". This will be rectified in the
+next tutorial with initial values._
 
 Now try changing some of the amounts allocated:
 
