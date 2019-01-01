@@ -281,4 +281,3 @@ With inline node declarations it is not necessary to give the HTML
 elements unique ID's unless they will be referred to from within
 Tridash code. In the above example they have been omitted.
 
-_More tutorials will follow shortly._
