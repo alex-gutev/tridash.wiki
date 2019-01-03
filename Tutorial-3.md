@@ -55,7 +55,7 @@ to true, the `case` node evaluates to a `null` value.
 ## Budget Application Version 2.0
 
 The feature we would like to implement is the ability to specify a
-limit on the total amount of expenses allocated and displays an
+limit on the total amount of expenses allocated and display an
 appropriate message indicating whether the limit (the budget) was
 exceeded.
 
@@ -80,7 +80,7 @@ Add the following underneath the element displaying the total.
 <p>
   <%
     case(
-	  total < limit : "Within budget.",
+      total < limit : "Within budget.",
       "Budget exceeded!!!"
     )
   %>
@@ -100,9 +100,9 @@ contents:
 food + electricity + water -> total
 ```
 
-And replace modify the input element displaying the total, next to
-"Total: ", to be bound to the node `total` instead of `food +
-electricity + water`.
+And modify the input element displaying the total, next to "Total: ",
+to be bound to the node `total` instead of `food + electricity +
+water`.
 
 ```html
 <input value="<% total %>"/>
@@ -126,17 +126,18 @@ Here's the full `ui.html` file:
         </script>
     </head>
     <body>
-      <h1>Budget App</h1>
+      <h1>Budget</h1>
       <p><label>Budget: <input value="<% int(limit) %>" /></label></p>
-      <hr/>
+      <h2>Expenses:</h2>
       <p><label>Food: <input value="<% int(food) %>" /></label></p>
       <p><label>Electricity: <input value="<% int(electricity) %>" /></label></p>
       <p><label>Water: <input value="<% int(water) %>" /></label></p>
       <p><label><strong>Total:</strong> <input value="<% total %>" readonly></label></p>
+      <hr>
       <p>
         <%
            case(
-	         total < limit : "Within budget.",
+             total < limit : "Within budget.",
              "Budget exceeded!!!"
            )
         %>
@@ -157,8 +158,8 @@ numbers in the budget and expenses fields:
 ![Snapshot of application with exceeded budget](img/tutorial3/snap1.png)
 
 Notice that the message below the total says "Budget Exceeded!!!"
-since the total of 300 did indeed exceed the budget of 100, in the
-above snapshot.
+since the total of 300 did indeed exceed the budget of 100, with the
+numbers in the snapshot above.
 
 Now try increasing the budget:
 
@@ -169,7 +170,7 @@ value of a `case` functor node is recomputed if the values of any of
 the condition nodes change.
 
 Now try increasing some of the expenses, in order for the total to
-exceed the budget:
+exceed the budget again:
 
 ![Snapshot after increasing expenses in order to exceed budget](img/tutorial3/snap3.png)
 
@@ -178,5 +179,4 @@ the value of the `case` functor node is also recomputed if the values
 of any of the value nodes change, even if none of the condition nodes'
 values have changed. Thus a `case` functor node is like any other
 functor node in that its value is automatically recomputed if the
-values of any of the argument nodes change.
-
+values of any of its argument nodes change.
