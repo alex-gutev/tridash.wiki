@@ -1,6 +1,6 @@
-# Tutorial 1: Hello Node
+# Hello Node
 
-This is the first tutorial aiming to introduce you to the Tridash
+This is the first tutorial serving as an introduction to the Tridash
 language.
 
 ## Nodes
@@ -283,4 +283,4 @@ Tridash code. In the above example they have been omitted.
 
 ***
 
-Next: [Tutorial 2: Functional Bindings](Tutorial-2)
+Next: [Tutorial 2: Functional Bindings](tutorial-2)
