@@ -13,11 +13,9 @@ Visit [Installation](Installation) for installation instructions.
 
 ### Tutorials
 
-1. [Hello Node][hello]
-2. [Functional Bindings][functional-bindings]
-
-[hello]: <./Tutorial 1>
-[functional-bindings]: <./Tutorial 2>
+1. [Hello Node](tutorial-1)
+2. [Functional Bindings](tutorial-2)
+3. [Conditional Bindings](tutorial-3)
 
 ## Status
 
