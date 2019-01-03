@@ -298,3 +298,15 @@ Now increase the budget (or decrease the expenses):
 The color of the message and total is immediately changed to green,
 which provides a noticeable indication that the situation has changed
 (the budget has no longer been exceeded).
+
+## Summary
+
+In this tutorial you learned how to create conditional bindings using
+the `case` operator which allows the value of a node to be
+conditionally bound to the value of another node based on whether a
+condition node evaluates to true.
+
+***
+
+_More tutorials will follow shortly. The next tutorial will explain
+how you can define your own functions._
