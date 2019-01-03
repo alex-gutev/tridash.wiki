@@ -1,9 +1,10 @@
 # Conditional Bindings
 
 In this tutorial we'll implement the third feature of our simple
-budgeting application, namely specifying a limit on the total expenses
-and displaying a message if the total amount allocated exceeds the
-limit. In essence this tutorial will demonstrate conditional bindings.
+budgeting application, namely specifying a limit (the budget) on the
+total expenses and displaying a message if the total amount allocated
+exceeds the limit. In essence this tutorial will demonstrate
+conditional bindings.
 
 ## Case Operator
 
