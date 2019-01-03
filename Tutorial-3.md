@@ -180,3 +180,120 @@ of any of the value nodes change, even if none of the condition nodes'
 values have changed. Thus a `case` functor node is like any other
 functor node in that its value is automatically recomputed if the
 values of any of its argument nodes change.
+
+## Improvements
+
+Whilst the application we've implemented so far demonstrates the power
+of bindings, it is rather lacking in that only a simple text message
+is displayed, which indicates whether the budget has been
+exceeded. The message has to be read in full to determine whether the
+budget was exceeded, and it is hard to notice when the message
+changes. Some visual cues such as the message and total changing
+color when the budget is exceeded would be helpful.
+
+As an improvement of the application we would like the total sum and
+message to be displayed in red if the total exceeds the budget and in
+green if it is within the budget.
+
+Let's start off by giving id's to the `input` element, which
+displays the total, and the paragraph element, which displays the
+message so that they can be reference from Tridash code. The `input`
+element (next to "Total: ") is given the id `input-total` and the
+paragraph element, in which the message is displayed, is given the
+id `message`.
+
+The value of the `color` node is the value of the color of the text in
+which the total sum and message will be displayed. It should have the
+value "green" when the total is within the budget and the value "red"
+when the total exceeds the budget. This can be achieved by binding to
+a `case` functor node.
+
+Add the following to the tridash script tag.
+
+```
+case(
+  total < limit : "green",
+  "red"
+) -> color
+```
+
+The value of the `case` functor node is "green" if `total` is less
+than `limit` and "red" otherwise. The case functor node is bound to
+the `color` node.
+
+The `color` node somehow has to be bound to the color of the text in
+the `input-total` input element and in the `message` paragraph. The
+text color is a style attribute of the elements. All style attributes
+are grouped under a single subnode `style` of the HTML element node
+(as is done when referencing style attributes from JavaScript). The
+text color itself is the `color` style attribute, thus is referenced
+by the `color` subnode of the `style` subnode of the HTML element
+(`style.color`).
+
+The `color` node is bound to the `color` style attribute of the
+elements with the following (add to the tridash script tag):
+
+```
+color -> input-total.style.color
+color -> message.style.color
+```
+
+Full `ui.html` code:
+
+```html
+<!doctype html>
+<html>
+    <head>
+        <title>Budget App</title>
+        <script language="tridash">
+          :import(core)
+
+          food + electricity + water -> total
+
+          case(
+            total < limit : "green",
+            "red"
+          ) -> color
+
+          color -> input-total.style.color
+          color -> message.style.color
+        </script>
+    </head>
+    <body>
+      <h1>Budget</h1>
+      <p><label>Budget: <input value="<% int(limit) %>" /></label></p>
+      <h2>Expenses:</h2>
+      <p><label>Food: <input value="<% int(food) %>" /></label></p>
+      <p><label>Electricity: <input value="<% int(electricity) %>" /></label></p>
+      <p><label>Water: <input value="<% int(water) %>" /></label></p>
+      <p><label><strong>Total:</strong> <input id="input-total" value="<% total %>" readonly></label></p>
+      <hr>
+      <p id="message">
+        <%
+           case(
+             total < limit : "Within budget.",
+             "Budget exceeded!!!"
+           )
+        %>
+      </p>
+    </body>
+</html>
+```
+
+### Let's try it out
+
+Enter some values for the expenses and budget such that the total
+exceeds the budget.
+
+![Snapshot of improved application with total exceeding budget](img/tutorial3/snap4.png)
+
+The message and total are now shown in red which provides an immediate
+visual cue that the budget is exceeded.
+
+Now increase the budget (or decrease the expenses):
+
+![Snapshot of improved application with total within budget](img/tutorial3/snap5.png)
+
+The color of the message and total is immediately changed to green,
+which provides a noticeable indication that the situation has changed
+(the budget has no longer been exceeded).
