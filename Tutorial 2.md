@@ -1,4 +1,4 @@
-# Tutorial 2: Functional Bindings
+# Functional Bindings
 
 The bindings in the previous tutorial were pretty boring and
 limited. Whatever was entered in the text field was simply displayed,
