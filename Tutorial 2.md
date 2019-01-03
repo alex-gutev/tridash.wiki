@@ -199,4 +199,6 @@ function of the values of two or more nodes. Whenever the value of one
 of the argument nodes changes the function is re-evaluated to compute
 the new value of the node.
 
-_More tutorials will follow shortly_
+***
+
+Next: [Tutorial 3: Conditional Bindings](tutorial-3)
