@@ -14,12 +14,15 @@ Prebuilt binaries are available for x86_64 Linux and Mac OS X/macOS at
 3. Navigate to the directory, where the tarball was unpacked, in the
    terminal.
 
-4. Run `sudo make install`. This will copy the `tridashc` executable to
+4. Run `sudo ./install.sh`. This will copy the `tridashc` executable to
    `/usr/local/bin` and the `modules` directory to
    `/usr/local/lib/tridash/modules`.
 
 To uninstall navigate to the directory where the tarball was unpacked
-and run `sudo make uninstall`.
+and run `sudo ./uninstall.sh`.
+
+_Once Tridash is installed, the directory to which the tarball was
+unpacked can be removed._
 
 ## Building from source
 
