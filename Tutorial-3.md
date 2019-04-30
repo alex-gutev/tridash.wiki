@@ -313,5 +313,4 @@ condition node evaluates to true.
 
 ***
 
-_More tutorials will follow shortly. The next tutorial will explain
-how you can define your own functions._
+Next: [Tutorial 4: Writing your own functions](tutorial-4)
