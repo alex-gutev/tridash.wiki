@@ -26,23 +26,23 @@ bound.
 The right-hand side, of the `:` operator, contains the declarations
 making up the body of the function, which may consist of any Tridash
 node declaration. As with global node declarations, nodes are
-implicitly created when they are first referenced withing the body of
-the function. These nodes are, however, local to the scope of the
-function body and cannot be referenced from outside the
-function. Furthermore the scope of the function's body does not
-inherit the node's declared in the outer scope, that is if a global
-node `x` is declared, and a node `x` is reference from within the body
-of a function, it refers to the node which is local to the function (a
-new node is created if necessary) and not the global node. A global
-node `x` is referenced from within a function using `..(x)` where `..`
-is the outer node reference operator (_more on this later_).
+implicitly created when they are first referenced. These nodes are,
+however, local to the scope of the meta-node body and cannot be
+referenced from outside the meta-node. Furthermore the scope of the
+meta-node's body does not inherit the nodes declared in the outer
+scope. This means that if a global node `x` is declared, and a node
+`x` is referenced from within the body of a meta-node, it refers to
+the node which is local to the meta-node (a new node is created at the
+first reference) and not the global node. A global node `x` can be
+referenced from within a meta-node using `..(x)` where `..` is the
+outer node reference operator (_more on this later_).
 
 The curly braces `{`, and `}` simply group a set of node declarations
-into a single node declaration. The value of the last node in the
-list, before the closing `}` curly brace, becomes the value of the
-functor expression, of which the function is an operator. If the
-function consists of a single declaration the curly braces may be
-omitted.
+into a single node declaration. Functor expressions with the meta-node
+as an operator, referred to as meta-node instances, evaluate to the
+value of the last node in the list, before the closing `}` curly
+brace. If the function consists of a single declaration the curly
+braces may be omitted.
 
 ### Examples:
 
@@ -78,7 +78,10 @@ factorial(n) : {
 
 The following example demonstrates tail-recursive
 meta-nodes. Tail-recursive meta-nodes are guaranteed to use a constant
-`O(1)` amount of space, regardless of the depth of the recursion.
+`O(1)` amount of space, regardless of the depth of the recursion. This
+can also be guaranteed for all meta-nodes appearing in expressions at
+tail position, however currently this has to be indicated explicitly
+*more on this later*.
 
 ```
 # Tail recursive factorial
@@ -95,9 +98,12 @@ factorial(n) : {
 }
 ```
 
-The constant space usage can also be guaranteed for general, non-self,
-tail calls, instances of meta-nodes in tail position, however
-currently this has to be indicated explicitly, *more on this later*.
+This example also demonstrates nested meta-nodes. The meta-node `iter`
+is nested in the `factorial` meta-node and can only be referenced from
+within its body. If a the meta-node `iter` is referenced at global
+scope or in the body of another meta-node it refers to the meta-node
+defined in the scope, in which the reference occurs, and not the
+`iter` meta-node defined in the body of the `factorial` meta-node.
 
 ## Color Scale
 
