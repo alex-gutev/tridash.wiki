@@ -79,9 +79,9 @@ factorial(n) : {
 The following example demonstrates tail-recursive
 meta-nodes. Tail-recursive meta-nodes are guaranteed to use a constant
 `O(1)` amount of space, regardless of the depth of the recursion. This
-can also be guaranteed for all meta-nodes appearing in expressions at
-tail position, however currently this has to be indicated explicitly
-*more on this later*.
+can also be guaranteed for the general case of meta-nodes appearing in
+expressions at tail position, however currently this has to be
+indicated explicitly *more on this later*.
 
 ```
 # Tail recursive factorial
@@ -184,7 +184,8 @@ Enter some initial values for the budget and expense totals. Start off
 with low expense totals such that the total expenses are well within
 the budget:
 
-![Snapshot of application with total expenses well within budget.](img/tutorial4/snap1.png)
+![Snapshot of application with total expenses well within budget,
+showing the total and message in bright green.](img/tutorial4/snap1.png)
 
 The color of the total and message is a bright green as in the
 previous tutorials.
@@ -192,16 +193,21 @@ previous tutorials.
 Now start increasing the expenses to bring the total closer to the
 budget:
 
-![Snapshot of applicaton with total expenses closer to half of the budget.](img/tutorial4/snap2.png)
+![Snapshot of application with total expenses closer to half of the
+budget, showing the total and message in a greenish-yellow
+color.](img/tutorial4/snap2.png)
 
-![Snapshot with total expenses amounting to half of budget.](img/tutorial4/snap3.png)
+![Snapshot with total expenses amounting to half of budget, showing
+the total and message in a yellow-orange
+color.](img/tutorial4/snap3.png)
 
 The color of the text message gradually starts changing to red the
 closer the total expenses are to the budget.
 
 Now finally increase the expenses till the total exceeds the budget:
 
-![Snapshow with total expenses exceeding budget.](img/tutorial4/snap4.png)
+![Snapshot with total expenses exceeding budget, showing the total and
+message in a bright red color.](img/tutorial4/snap4.png)
 
-The color of the total and text message is a bright red as in the
-previous tutorials.
+The color of the total and text message changes to a bright red as in
+the previous tutorials.
