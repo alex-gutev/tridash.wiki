@@ -3,8 +3,8 @@
 In this tutorial we'll implement the third feature of our simple
 budgeting application, namely specifying a limit (the budget) on the
 total expenses and displaying a message if the total amount allocated
-exceeds the limit. In essence this tutorial will demonstrate
-conditional bindings.
+exceeds the budget. In essence this tutorial demonstrates conditional
+bindings.
 
 ## Case Operator
 
@@ -60,15 +60,15 @@ limit on the total amount of expenses allocated and display an
 appropriate message indicating whether the limit (the budget) was
 exceeded.
 
-We'll need a new input field for specifying the limit and a node in
-which to store the limit, lets call it `limit`. Add a new text input
-element with its value attribute bound to `int(limit)`, in order to
+We'll need a new input field for specifying the budget and a node in
+which to store the it, lets call it `budget`. Add a new text input
+element with its value attribute bound to `int(budget)`, in order to
 convert the string in the text input field to an integer. The input
 element should be something similar to the following (if inline node
 declarations are used):
 
 ```html
-<input value="<% int(limit) %>"/>
+<input value="<% int(budget) %>"/>
 ```
 
 Next we'll need to display the message somewhere. A paragraph `p`
@@ -81,7 +81,7 @@ Add the following underneath the element displaying the total.
 <p>
   <%
     case(
-      total < limit : "Within budget.",
+      total < budget : "Within budget.",
       "Budget exceeded!!!"
     )
   %>
@@ -110,8 +110,8 @@ water`.
 ```
 
 Now we have a working application which should display the message
-"Within budget." if the total is within the budget and "Budget
-exceeded!!!" if the budget has been exceeded.
+"Within budget.", if the total is within the budget, and "Budget
+exceeded!!!", if the budget has been exceeded.
 
 Here's the full `ui.html` file:
 
@@ -128,7 +128,7 @@ Here's the full `ui.html` file:
     </head>
     <body>
       <h1>Budget</h1>
-      <p><label>Budget: <input value="<% int(limit) %>" /></label></p>
+      <p><label>Budget: <input value="<% int(budget) %>" /></label></p>
       <h2>Expenses:</h2>
       <p><label>Food: <input value="<% int(food) %>" /></label></p>
       <p><label>Electricity: <input value="<% int(electricity) %>" /></label></p>
@@ -138,7 +138,7 @@ Here's the full `ui.html` file:
       <p>
         <%
            case(
-             total < limit : "Within budget.",
+             total < budget : "Within budget.",
              "Budget exceeded!!!"
            )
         %>
@@ -156,7 +156,8 @@ unless you saved the source file under a different name._
 Open the `app.html` file in a web browser, and enter some initial
 numbers in the budget and expenses fields:
 
-![Snapshot of application with exceeded budget](img/tutorial3/snap1.png)
+![Snapshot of application showing the "Budget Exceeded!!!"
+message.](img/tutorial3/snap1.png)
 
 Notice that the message below the total says "Budget Exceeded!!!"
 since the total of 300 did indeed exceed the budget of 100, with the
@@ -164,7 +165,8 @@ numbers in the snapshot above.
 
 Now try increasing the budget:
 
-![Snapshot after increasing budget](img/tutorial3/snap2.png)
+![Snapshot showing the "Within Budget." message after increasing the
+budget.](img/tutorial3/snap2.png)
 
 The message changes to "Within Budget.". This demonstrates that the
 value of a `case` functor node is recomputed if the values of any of
@@ -173,7 +175,8 @@ the condition nodes change.
 Now try increasing some of the expenses, in order for the total to
 exceed the budget again:
 
-![Snapshot after increasing expenses in order to exceed budget](img/tutorial3/snap3.png)
+![Snapshot showing the "Budget Exceeded!!!" message after the expenses
+are increased to exceed the budget once again.](img/tutorial3/snap3.png)
 
 The message changes back to "Budget Exceeded!!!", demonstrating that
 the value of the `case` functor node is also recomputed if the values
@@ -185,12 +188,12 @@ values of any of its argument nodes change.
 ## Improvements
 
 Whilst the application we've implemented so far demonstrates the power
-of bindings, it is rather lacking in that only a simple text message
-is displayed, which indicates whether the budget has been
-exceeded. The message has to be read in full to determine whether the
-budget was exceeded, and it is hard to notice when the message
-changes. Some visual cues such as the message and total changing
-color when the budget is exceeded would be helpful.
+of bindings, it is rather lacking in that whether the budget has been
+exceeded or not is only indicated by a simple text message. The
+message has to be read in full to determine whether the budget was
+exceeded, and changes in the message are hard to notice. Some visual
+cues such as the message and total changing color when the budget is
+exceeded would be helpful.
 
 As an improvement of the application we would like the total sum and
 message to be displayed in red if the total exceeds the budget and in
@@ -213,13 +216,13 @@ Add the following to the tridash script tag.
 
 ```
 case(
-  total < limit : "green",
+  total < budget : "green",
   "red"
 ) -> color
 ```
 
 The value of the `case` functor node is "green" if `total` is less
-than `limit` and "red" otherwise. The case functor node is bound to
+than `budget` and "red" otherwise. The case functor node is bound to
 the `color` node.
 
 The `color` node somehow has to be bound to the color of the text in
@@ -252,7 +255,7 @@ Full `ui.html` code:
           food + electricity + water -> total
 
           case(
-            total < limit : "green",
+            total < budget : "green",
             "red"
           ) -> color
 
@@ -262,7 +265,7 @@ Full `ui.html` code:
     </head>
     <body>
       <h1>Budget</h1>
-      <p><label>Budget: <input value="<% int(limit) %>" /></label></p>
+      <p><label>Budget: <input value="<% int(budget) %>" /></label></p>
       <h2>Expenses:</h2>
       <p><label>Food: <input value="<% int(food) %>" /></label></p>
       <p><label>Electricity: <input value="<% int(electricity) %>" /></label></p>
@@ -272,7 +275,7 @@ Full `ui.html` code:
       <p id="message">
         <%
            case(
-             total < limit : "Within budget.",
+             total < budget : "Within budget.",
              "Budget exceeded!!!"
            )
         %>
@@ -286,14 +289,16 @@ Full `ui.html` code:
 Enter some values for the expenses and budget such that the total
 exceeds the budget.
 
-![Snapshot of improved application with total exceeding budget](img/tutorial3/snap4.png)
+![Snapshot with "Budget Exceeded!!!" displayed in
+red.](img/tutorial3/snap4.png)
 
 The message and total are now shown in red which provides an immediate
-visual cue that the budget is exceeded.
+visual cue that the budget has been exceeded.
 
 Now increase the budget (or decrease the expenses):
 
-![Snapshot of improved application with total within budget](img/tutorial3/snap5.png)
+![Snapshot of "Within Budget." message displayed in
+green.](img/tutorial3/snap5.png)
 
 The color of the message and total is immediately changed to green,
 which provides a noticeable indication that the situation has changed
