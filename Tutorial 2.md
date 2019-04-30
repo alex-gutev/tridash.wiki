@@ -99,9 +99,9 @@ The bulk of the application logic is specified in the Tridash script
 tag at the beginning of the file.
 
 The first line, `:import(core)` is a special declaration which imports
-all the operators from the `core` module into the current module,
-_more on modules later_. The only operator we use from the `core`
-module is the addition `+` operator.
+all the nodes from the `core` module into the current module, _more on
+modules later_. The only node we use from the `core` module is the
+addition `+` operator.
 
 The line `food + electricity + water -> total` is in effect
 responsible for computing the total amount allocated and displaying it
@@ -153,7 +153,7 @@ budget-app:
 ```
 
 *Nothing much has changed in the build file since the last tutorial
-other than the app name and path to the source HTML UI file, and the
+other than the app name, the path to the source HTML UI file, and the
 output file.*
 
 Run the build command:
@@ -165,18 +165,22 @@ tridashc build.yml
 Open the `budget-app.html` file in a web browser, and enter some
 numbers in the text fields:
 
-![Snapshot of application after entering some numbers in each field](img/tutorial2/snap1.png)
+![Snapshot of application after entering some numbers in each field,
+with the total sum displayed next to the Total
+field.](img/tutorial2/snap1.png)
 
 Notice that the total is computed and displayed in the text field next
 to "Total: ".
 
 _Until you enter a number in all fields you will see the output `NaN`,
 in the text field next to "Total: ". This will be rectified in the
-next tutorial with initial values._
+following tutorials._
 
 Now try changing some of the amounts allocated:
 
-![Snapshot after changing some of the allocated amounts](img/tutorial2/snap2.png)
+![Snapshot after changing some of the allocated amounts, demonstrating
+that the total sum is recomputed and the new sum is
+displayed.](img/tutorial2/snap2.png)
 
 Notice that the total amount allocated is automatically recomputed and
 the new total is displayed next to "Total: ".
@@ -196,7 +200,7 @@ the `input` element next to "Total: ".
 
 In this tutorial you learned how to create bindings involving a
 function of the values of two or more nodes. Whenever the value of one
-of the argument nodes changes the function is re-evaluated to compute
+of the argument nodes changes, the function is re-evaluated to compute
 the new value of the node.
 
 ***
