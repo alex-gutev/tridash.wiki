@@ -44,9 +44,9 @@ of binding is known as a simple binding, since a node is simply set to
 the value of another node.
 
 The binding established in the above example is one-way, since data
-flows only from `a` to `b` and not from `b` to `a`. The value of `b`
-is updated when the value of `a` changes however the value of `a` is
-not updated when the value of `b` changes.
+flows only from `a` to `b` and not from `b` to `a`. This means that
+the value of `b` is updated when the value of `a` changes however the
+value of `a` is not updated when the value of `b` changes.
 
 If a binding in the reverse direction is also established:
 
@@ -58,14 +58,13 @@ the binding becomes a two-way binding and the value of each node is
 updated when the value of the other node changes.
 
 **Note:** The spaces between the node identifiers and the bind `->`
-operator are mandatory since `a->b` is a valid node identifier, and is
-interpreted as a single node.
+operator are mandatory since `a->b` is interpreted as a node
+identifier.
 
 ## First Application
 
 In this tutorial we will build a simple application which asks for the
-user's name and displays the message "Hello " followed by the user's
-name.
+user's name and displays the message "Hello " followed by the name.
 
 This tutorial makes use of the JavaScript backend and HTML for the
 user interface.
@@ -86,7 +85,7 @@ the following contents:
     <body>
         <h1>Tutorial 1: Hello Node</h1>
         <label>Enter your name: <input id="input-name"/></label>
-        <p>Hello: <span id="span-name"></span></p>
+        <p>Hello <span id="span-name"></span></p>
     </body>
 </html>
 ```
@@ -130,7 +129,7 @@ In the second declaration, the `name` node is bound to the
 `span-name.textContent` node. `span-name` is yet another special node
 which references a `span` element with ID `span-name`, further down
 the file. Thus `span-name.textContent` references the `textContent`
-attribute of the the `span` element i.e. the content of the `span`
+attribute of the `span` element i.e. the content of the `span`
 element. The result of this binding is that whenever the value of the
 `name` node changes, its value is displayed in the content of the
 `span` element. As mentioned earlier, the value of the `name` node is
@@ -168,7 +167,7 @@ This is the build configuration file, which specifies the source files
 making up the application and the build options in YAML syntax _(see
 <https://yaml.org> for details of YAML syntax)_. Initially, this may
 seem like a lot for a simple application however for larger
-applications is simpler than having to specify everything at the
+applications it is simpler than having to specify everything at the
 command line. _Currently building entirely via the command line
 without a build configuration file is not supported yet._
 
@@ -187,12 +186,12 @@ The value corresponding to the `sources` key is a list of the source
 files making up the application, where each item is either a string
 identifying the path to the file or is a mapping containing options
 specific to the file with the path specified under the path
-key. Path's may be specified relative to the build configuration file.
+key. Paths may be specified relative to the build configuration file.
 
 In this example there is one source file `hello-ui.html` with one
-option `node-name` set to `ui`. The `node-name` is an option specific
-to HTML files which is used to set an identifier for the file, in this
-case `ui`, in order for it to be referenced later.
+option `node-name` set to `ui`. The `node-name` option is the name of
+the node, in this case `ui`, by which the HTML file can be referenced
+later on.
 
 The value corresponding to the `output` key is a mapping containing
 options used in generating the final output file. The `path` option is
@@ -202,12 +201,12 @@ build configuration file. The `backend` option identifies the backend
 to use, currently there is only one backend `javascript`. The `type`
 option identifies the type of output file to generate. For this
 example it is set to `html` which will create an HTML file with the
-`main-ui` option identifying which HTML source file to use, by the
-identifier given in the `node-name` option, in generating the output
-HTML file. In this example it is set `ui` which is the `node-name`
-identifier given to the HTML file in the `sources` list. If the `type`
-and `node-name` options are omitted a raw JavaScript file, containing
-the compiled node definitions, is created instead.
+`main-ui` option identifying which HTML source file to use in
+generating the output HTML file. In this example it is set `ui` which
+is the `node-name` identifier given to the HTML file in the `sources`
+list. If the `type` and `node-name` options are omitted a raw
+JavaScript file, containing the compiled node definitions, is created
+instead.
 
 #### Build Command
 
@@ -226,24 +225,29 @@ same directory.
 Open the `hello.html` file in a web-browser with JavaScript
 enabled. You should see something similar to the following:
 
-![Initial snapshot of application](img/tutorial1/snap1.png)
+![Initial snapshot of application showing name prompt.](img/tutorial1/snap1.png)
 
 Try entering some text in the text field, _and hit enter afterwards_:
 
-![Snapshot after entering some text](img/tutorial1/snap2.png)
+![Snapshot after entering some text in the text field. The message
+"Hello " followed by the text entered is displayed below the
+prompt.](img/tutorial1/snap2.png)
 
-Notice that the text entered appears next to the "Hello: " message
+Notice that the text entered appears next to the "Hello " message
 underneath the text field. This is due to the binding of the text
 field to the `name` node and the binding of the `name` node to the
-contents of the `span` element placed adjacent to the "Hello: " text.
+contents of the `span` element placed adjacent to the "Hello " text.
 
 Now try changing the text entered in the text field:
 
-![Snapshot after changing the text entered](img/tutorial1/snap3.png)
+![Snapshot after changing the text entered, showing that the message
+beneath the prompt updates to the new text
+entered.](img/tutorial1/snap3.png)
 
-The text next to the "Hello: " changes to match the contents of the
-text field. This demonstrates the automatic updating of the state of
-nodes when the states of the nodes to which they are bound changes.
+The text next to "Hello " changes to match the contents of the text
+field. This demonstrates the automatic updating of the a node's state
+when the state of its dependent nodes, the nodes to which it is bound,
+changes.
 
 When the state (the contents) of the text field changes, the state of
 the `name` node is updated to the text entered in the field, and the
@@ -264,7 +268,7 @@ bindings inline.
     <body>
         <h1>Tutorial 1: Hello Node</h1>
         <label>Enter your name: <input value="<% name %>"/></label>
-        <p>Hello: <% name %></p>
+        <p>Hello <% name %></p>
     </body>
 </html>
 ```
@@ -278,8 +282,8 @@ declaration, which is implicitly bound to the node appearing within
 the declaration.
 
 With inline node declarations it is not necessary to give the HTML
-elements unique ID's unless they will be referred to from within
-Tridash code. In the above example they have been omitted.
+elements unique ID's unless they will be referred to within Tridash
+code. In the above example they have been omitted.
 
 ***
 
