@@ -14,9 +14,8 @@ Prebuilt binaries are available for x86_64 Linux and Mac OS X/macOS at
 3. Navigate to the directory, where the tarball was unpacked, in the
    terminal.
 
-4. Run `sudo ./install.sh`. This will copy the `tridashc` executable to
-   `/usr/local/bin` and the `modules` directory to
-   `/usr/local/lib/tridash/modules`.
+4. Run `sudo ./install.sh`. This will install the `tridashc`
+   executable and its related files in the `/usr/local` prefix.
 
 To uninstall navigate to the directory where the tarball was unpacked
 and run `sudo ./uninstall.sh`.
@@ -31,21 +30,28 @@ Mac Os X/macOS) only. Build instructions specifically for windows will
 follow. For now use [Cygwin](https://www.cygwin.com) or
 [MinGW](http://www.mingw.org) to build on Windows.
 
-1. Install a Common Lisp compiler, [SBCL](www.sbcl.org)
-   and [CCL](ccl.clozure.com) are supported.
+### Perequisites
 
-2. Download and install [quicklisp](www.quicklisp.org).
+1. A Common Lisp compiler is required to build the
+   source. [SBCL](www.sbcl.org) and [CCL](ccl.clozure.com) are
+   supported, however other Common Lisp implementations may work as
+   well.
 
-2. Clone the github repository to your system:
+2. [Quicklisp](www.quicklisp.org) is required to download the
+   dependencies.
+
+### Building
+
+1. Clone the github repository to your system:
 
    ```sh
    git clone https://github.com/alex-gutev/tridash.git
    ```
 
-3. Navigate to the directory where you cloned the repository and run:
+2. Navigate to the directory where you cloned the repository and run:
 
    ```sh
-   make all
+   make
    ```
 
    This builds the Tridash compiler executable, to `build/tridashc`
@@ -54,23 +60,29 @@ follow. For now use [Cygwin](https://www.cygwin.com) or
    run:
 
    ```sh
-   make LISP=<path-to-lisp> all
+   make LISP=<path-to-lisp>
    ```
 
    where `<path-to-lisp>` is replaced with the path to the Common Lisp
    compiler.
 
-4. To install the Tridash compiler to the `/usr/local` prefix run:
+3. To install the Tridash compiler to the `/usr/local` prefix run:
 
 	```sh
 	sudo make install
 	```
 
-	This copies the `tridashc` executable to `/usr/local/bin/` and
-    copies the core tridash modules to
-    `/usr/local/lib/tridash/modules`.
+	To install the Tridash compiler at another prefix,
+    `PREFIX=<prefix>` has to be appended to the `make` command in step
+    2, and step 3 has to be run as follows:
 
-	_Other prefixes are not yet supported_.
+	```sh
+	sudo make PREFIX=<prefix> install
+	```
+
+	_The prefix has to be set at the compilation step since, the
+    module search paths and the runtime library path is embedded in
+    the executable_.
 
 ### Uninstall
 
@@ -80,3 +92,12 @@ following command in the directory where the repository was cloned:
 ```sh
 sudo make uninstall
 ```
+
+If the compiler was installed at a different prefix, run the following
+command:
+
+```sh
+sudo make PREFIX=<prefix> uninstall
+```
+
+where `<prefix>` is the prefix to which the compiler was installed.
