@@ -20,7 +20,7 @@ application. The following are the desired features:
 
   - Compute the total amount allocated.
 
-  - Specify a limit on the total amount spent on expenses.
+  - Specify a limit (the budget) on the total amount spent on expenses.
 
   - Indicate whether the total amount allocated exceeds the limit,
     with some visual cues such as the total amount turning red if it
@@ -88,11 +88,11 @@ if another node (not the argument) is bound to the functor node, `node
 -> int(argument)`, its value is converted to an integer and the value
 of the argument node is updated to the integer value.
 
-The value of the input element, corresponding to the amount allocated
-to food, is implicitly bound to `int(food)`, thus when text is entered
-in the input element, it is converted to an integer and the value of
-the `food` node is set to the integer value. The same is true for the
-electricity and water fields.
+The value of the input element, in which the amount allocated to food
+is entered, is implicitly bound to `int(food)`. Thus when text is
+entered in the input element, it is converted to an integer and the
+value of the `food` node is set to the integer value. The same is true
+for the electricity and water fields.
 
 
 The bulk of the application logic is specified in the Tridash script
@@ -137,32 +137,55 @@ amount, itself, is updated, whenever the amount in one of the "Food:
 
 **Let's try it out.**
 
+#### Build Configuration File
+
+To simplify the build command, the build options will be specified in
+a build configuration file.
+
+The build configuration file contains the list of sources, along with
+the source-specific options, and the output options in YAML syntax
+_(see <https://yaml.org> for details)_.
+
 Create the following `build.yml` file:
 
 ```yaml
-budget-app:
-  sources:
-    - path: ui.html
-      node-name: ui
+sources:
+  - path: ui.html
+    node-name: ui
 
-  output:
-    path: budget-app.html
-    backend: javascript
-    type: html
-    main-ui: ui
+output:
+  path: app.html
+  type: html
+  main-ui: ui
 ```
 
-*Nothing much has changed in the build file since the last tutorial
-other than the app name, the path to the source HTML UI file, and the
-output file.*
+The `sources` dictionary entry contains the list of source
+files. Either the path to the source file can be specified directly or
+if there are any source specific options, the source file is specified
+as a dictionary with the path to the file in the `path` entry, and the
+options in the remaining entries. In this application there is one
+source file `ui.html` with one source processing option `node-name`
+set to `ui`.
 
-Run the build command:
+The `output` entry is a dictionary containing the output options. The
+`path` entry specifies the `path` to the output file, in
+this case `app.html`. The remainder of the entries are output
+options. In this case, the output options are the same as in the
+previous tutorial, `type=html` and `main-ui=ui`.
+
+To build from a build configuration file run the following command:
 
 ```sh
-tridashc build.yml
+tridashc -b build.yml
 ```
 
-Open the `budget-app.html` file in a web browser, and enter some
+The `-b` option specifies the path to the build configuration file
+containing the build options. All other command line options are
+ignored when this option is specified.
+
+#### Running the Application
+
+Open the `app.html` file in a web browser, and enter some
 numbers in the text fields:
 
 ![Snapshot of application after entering some numbers in each field,
@@ -173,8 +196,8 @@ Notice that the total is computed and displayed in the text field next
 to "Total: ".
 
 _Until you enter a number in all fields you will see the output `NaN`,
-in the text field next to "Total: ". This will be rectified in the
-following tutorials._
+in the text field next to "Total: ". This will be fixed in the
+following tutorials when error handling is introduced._
 
 Now try changing some of the amounts allocated:
 
@@ -187,7 +210,7 @@ the new total is displayed next to "Total: ".
 
 ### Inline Functors
 
-The app built in this tutorial example can be implemented more
+The application built in this tutorial example can be implemented more
 succinctly by replacing the `total` node with `food + electricity +
 water` in the inline node declaration within the `value` attribute of
 the `input` element next to "Total: ".
@@ -195,6 +218,9 @@ the `input` element next to "Total: ".
 ```html
 <p><label><strong>Total:</strong> <input value="<% food + electricity + water %>" readonly></label></p>
 ```
+
+Thus functor nodes can also be specified inline as well as simple
+nodes.
 
 ## Summary
 
