@@ -1,10 +1,9 @@
 # Conditional Bindings
 
 In this tutorial we'll implement the third feature of our simple
-budgeting application, namely specifying a limit (the budget) on the
-total expenses and displaying a message if the total amount allocated
-exceeds the budget. In essence this tutorial demonstrates conditional
-bindings.
+budgeting application, namely specifying the budget and displaying a
+message if the total expenses exceed the budget. In essence this
+tutorial demonstrates conditional bindings.
 
 ## Case Operator
 
@@ -56,16 +55,16 @@ to true, the `case` node evaluates to a `null` value.
 ## Budget Application Version 2.0
 
 The feature we would like to implement is the ability to specify a
-limit on the total amount of expenses allocated and display an
-appropriate message indicating whether the limit (the budget) was
+limit, the budget, on the total amount of expenses allocated and
+display an appropriate message indicating whether the limit was
 exceeded.
 
 We'll need a new input field for specifying the budget and a node in
-which to store the it, lets call it `budget`. Add a new text input
-element with its value attribute bound to `int(budget)`, in order to
-convert the string in the text input field to an integer. The input
-element should be something similar to the following (if inline node
-declarations are used):
+which to store it, lets call it `budget`. Add a new text input element
+with its value attribute bound to `int(budget)`, in order to convert
+the string in the text input field to an integer. The input element
+should be something similar to the following (if the node declarations
+are specified inline):
 
 ```html
 <input value="<% int(budget) %>"/>
@@ -89,10 +88,15 @@ Add the following underneath the element displaying the total.
 ```
 
 To simplify the code the node `total` is bound to the total sum
-allocated. Alternatively the sum `food + electricity + water` could
-have been used instead of the node `total`.
+allocated. Alternatively the functor node `food + electricity + water`
+could have been used directly instead of the node `total`. 
 
-Add a Tridash script tag (`language="tridash"`) with the following
+_**Note**: there is no difference in efficiency between using the
+`total` node or using the functor node directly. The value of the
+functor node is only computed once, whenever one of its arguments
+changes, even if it is referenced in more than one location._
+
+Add a Tridash script tag (with attribute `language="tridash"`) with the following
 contents:
 
 ```
@@ -149,9 +153,8 @@ Here's the full `ui.html` file:
 
 ### Let's try it out
 
-Build the application, using the build command from the previous
-tutorials. _The `build.yml` file is unmodified since the last tutorial
-unless you saved the source file under a different name._
+Build the application, using the same build configuration file
+(`build.yml`) and build command from the previous tutorial.
 
 Open the `app.html` file in a web browser, and enter some initial
 numbers in the budget and expenses fields:
@@ -188,18 +191,18 @@ values of any of its argument nodes change.
 ## Improvements
 
 Whilst the application we've implemented so far demonstrates the power
-of bindings, it is rather lacking in that whether the budget has been
-exceeded or not is only indicated by a simple text message. The
-message has to be read in full to determine whether the budget was
-exceeded, and changes in the message are hard to notice. Some visual
-cues such as the message and total changing color when the budget is
-exceeded would be helpful.
+of functional bindings, it is rather lacking in that whether the
+budget has been exceeded or not is only indicated by a simple text
+message. The message has to be read in full to determine whether the
+budget was exceeded, and changes in the message are hard to
+notice. Some visual cues such as the message and total changing color
+when the budget is exceeded would be helpful.
 
 As an improvement of the application we would like the total sum and
 message to be displayed in red if the total exceeds the budget and in
 green if it is within the budget.
 
-Let's start off by giving id's to the `input` element, which
+Let's start off by giving an id to the `input` element, which
 displays the total, and the paragraph element, which displays the
 message so that they can be reference from Tridash code. The `input`
 element (next to "Total: ") is given the id `input-total` and the
@@ -210,7 +213,8 @@ The value of the `color` node is the value of the color of the text in
 which the total sum and message will be displayed. It should have the
 value "green" when the total is within the budget and the value "red"
 when the total exceeds the budget. This can be achieved by binding to
-a `case` functor node.
+a `case` functor node. _The values "green" and "red" are simply CSS
+color strings._
 
 Add the following to the tridash script tag.
 
@@ -238,8 +242,8 @@ The `color` node is bound to the `color` style attribute of the
 elements with the following (add to the tridash script tag):
 
 ```
-color -> input-total.style.color
-color -> message.style.color
+color -> self.input-total.style.color
+color -> self.message.style.color
 ```
 
 Full `ui.html` code:
@@ -259,8 +263,8 @@ Full `ui.html` code:
             "red"
           ) -> color
 
-          color -> input-total.style.color
-          color -> message.style.color
+          color -> self.input-total.style.color
+          color -> self.message.style.color
         </script>
     </head>
     <body>
