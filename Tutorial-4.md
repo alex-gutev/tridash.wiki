@@ -42,7 +42,10 @@ into a single node declaration. Functor expressions with the meta-node
 as an operator, referred to as meta-node instances, evaluate to the
 value of the last node in the list, before the closing `}` curly
 brace. If the function consists of a single declaration the curly
-braces may be omitted.
+braces may be omitted. Alternatively an explicit binding to the
+meta-node can be established, using the `self` node. In that case the
+value of the meta-node instance is the value of the node to which the
+`self` node is bound, rather than the last node in the body.
 
 ### Examples:
 
@@ -52,15 +55,15 @@ braces may be omitted.
 add(x, y) : x + y
 ```
 
-The line beginning with `#` is a comment. Comments are preceded by a
-`#` and extend to the end of the line.
+_The line beginning with `#` is a comment. Comments are preceded by a
+`#` and extend to the end of the line._
 
-In the above example, a function `add` is declared which takes two
+In the example, above, a meta-node `add` is declared which takes two
 arguments, bound to the local nodes `x` and `y`. The function body
 consists of a single node declaration (hence why the curly braces were
 omitted) `x + y` which creates a functor node that computes the sum of
-`x` and `y`. The value of this node (the sum) is the value of the
-function since it is the last node in the declaration list.
+`x` and `y`. The meta-node evaluates to the value of `x + y` since it
+is the last node in its body.
 
 The following examples demonstrate recursive meta-nodes:
 
@@ -100,10 +103,10 @@ factorial(n) : {
 
 This example also demonstrates nested meta-nodes. The meta-node `iter`
 is nested in the `factorial` meta-node and can only be referenced from
-within its body. If a the meta-node `iter` is referenced at global
-scope or in the body of another meta-node it refers to the meta-node
-defined in the scope, in which the reference occurs, and not the
-`iter` meta-node defined in the body of the `factorial` meta-node.
+within its body. If the meta-node `iter` is referenced at global scope
+or in the body of another meta-node it refers to the meta-node defined
+in the scope, in which the reference occurs, and not the `iter`
+meta-node defined in the body of the `factorial` meta-node.
 
 ## Color Scale
 
@@ -164,6 +167,10 @@ And compute the coefficient clamped to the range [0, 1].
 clamp(real(total) / limit, 0, 1) -> scale
 ```
 
+_`real` is similar to the `int` operator however converts the value of
+its argument to a real-valued (floating-point) number rather than an
+integer._
+
 And now finally we'll compute the color making use of the `lerp`
 meta-node we implemented earlier:
 
@@ -211,3 +218,10 @@ message in a bright red color.](img/tutorial4/snap4.png)
 
 The color of the total and text message changes to a bright red as in
 the previous tutorials.
+
+## Summary
+
+In this tutorial you learned how to create your own functions,
+referred to as meta-nodes, which can be used later in functor
+nodes. Furthermore, the functions were written in the same language as
+the binding declarations and can make use of its full feature set.
