@@ -225,3 +225,7 @@ In this tutorial you learned how to create your own functions,
 referred to as meta-nodes, which can be used later in functor
 nodes. Furthermore, the functions were written in the same language as
 the binding declarations and can make use of its full feature set.
+
+_Functions are referred to as meta-nodes since they are nodes,
+themselves, which describe how other nodes (their instances) are
+created, hence are meta-nodes._
