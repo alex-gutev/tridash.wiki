@@ -229,3 +229,7 @@ the binding declarations and can make use of its full feature set.
 _Functions are referred to as meta-nodes since they are nodes,
 themselves, which describe how other nodes (their instances) are
 created, hence are meta-nodes._
+
+***
+
+Next: [Tutorial 5: Error Handling](tutorial-5)
