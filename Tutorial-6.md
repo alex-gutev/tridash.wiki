@@ -120,7 +120,7 @@ failure if `x` is less than `0`. Failure should also be indicated if
 following:
 
 ```
-parse-x.fail or x < 0 -> self.fail
+parse-x.fail or parse-x.value < 0 -> self.fail
 ```
 
 _The `or` meta-node, which is also an infix operator, evaluates to
