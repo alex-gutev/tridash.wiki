@@ -235,3 +235,7 @@ In this tutorial you were introduced to the error handling idioms:
 - The use of short-circuiting bindings to prevent the values of nodes
   being updated in the case of erroneous input.
 - The `?->` and `|-` operators for simplifying error handling code.
+
+***
+
+Next: [Tutorial 6: Subnodes](tutorial-6)

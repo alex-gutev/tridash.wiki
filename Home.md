@@ -18,6 +18,7 @@ Visit [Installation](Installation) for installation instructions.
 3. [Conditional Bindings](tutorial-3)
 4. [Writing your own functions](tutorial-4)
 5. [Error Handling](tutorial-5)
+6. [Subnodes](tutorial-6)
 
 ## Status
 
