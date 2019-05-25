@@ -33,7 +33,7 @@ unpacked can be removed._
 
 The `README.md` file, in the source distribution, contains build
 instructions for Linux and Unix-like systems. Download the
-`tridash-*.tar.gz` tarball, from the
+`tridash-*.tar.gz` tarball, from
 [releases](github.com/alex-gutev/tridash/releases), rather than the
 raw source code as it contains a generated `configure` script whereas
 if you download the source code, or clone the repository, you'll have
@@ -47,7 +47,7 @@ directly without using the makefile. This is useful for systems which
 do not provide a `make` executable or a shell compatible with the
 Bourne shell, such as Windows.
 
-The same prerequisites apply, you'll need a Common Lisp compiler, such
+The same prerequisites apply: you'll need a Common Lisp compiler, such
 as [SBCL](http://www.sbcl.org), and you'll need
 [Quicklisp](https://www.quicklisp.org/beta/). Consult the README for
 more information.
@@ -57,27 +57,27 @@ more information.
 
    `sbcl --load tridash.asd`
 
-   This should launch the Common Lisp REPL.
+   This launches the Common Lisp REPL.
 
 2. Run `(ql:quickload :tridash)` in the REPL.
 3. Run `(asdf:make :tridash)` to compile the `tridashc` executable. If
    all went well the `tridashc` executable should have been created in
    the same directory. _Your Common Lisp implementation may exit after
-   creating the executable._
+   creating the executable. This is normal_
 
 #### Changing the Paths
 
 This builds a `tridashc` executable, with the builtin module search
 paths set to `/usr/local/share/tridash/modules`,
-`/usr/share/tridash/modules` and `~/.tridash/modules` and the runtime
-library path set to
+`/usr/share/tridash/modules` and `~/.tridash/modules`, and the
+JavaScript runtime library path set to
 `/usr/local/share/tridash/backends/javascript/tridash.js`. These paths
 can be changed with the `TRIDASH_MODULE_PATHS` environment variable,
 which contains a semicolon `;` separated list of paths to search for
 modules, and `TRIDASH_JS_RUNTIME` which contains the full path to the
 Tridash JavaScript runtime library.
 
-Alternatively, the builtin paths can be changed between steps 2 and 3,
+Alternatively, the builtin paths can be changed, between steps 2 and 3,
 prior to compiling the executable. This requires some knowledge of
 Common Lisp. To change the module search paths, set the variable
 `tridash::*module-search-paths*` to a list of `pathname` objects of the module
@@ -86,8 +86,8 @@ directories. For example (in the Common Lisp REPL):
 ```lisp
 (setf tridash::*module-search-paths*
        (list #p"/usr/local/share/tridash/modules"
-	         #p"/usr/share/tridash/modules"
-			 #p"~/.tridash/modules"))
+             #p"/usr/share/tridash/modules"
+             #p"~/.tridash/modules"))
 ```
 
 To change the path to the JavaScript runtime library, set the
