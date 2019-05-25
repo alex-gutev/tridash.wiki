@@ -2,8 +2,14 @@
 
 ## Binaries
 
-Prebuilt binaries are available for x86_64 Linux and Mac OS X/macOS at
+Prebuilt binaries are available for x86-64 Linux, Mac OS X/macOS and Windows at:
 <https://github.com/alex-gutev/tridash/releases/latest>.
+
+### Windows
+
+Download `tridash-*-x64-setup.exe` and run the installer.
+
+### Linux and Mac OS X/macOS
 
 1. Download the tarball for your operating system:
    - `linux_x86_64.tar.gz` for Linux
@@ -17,87 +23,78 @@ Prebuilt binaries are available for x86_64 Linux and Mac OS X/macOS at
 4. Run `sudo ./install.sh`. This will install the `tridashc`
    executable and its related files in the `/usr/local` prefix.
 
-To uninstall navigate to the directory where the tarball was unpacked
-and run `sudo ./uninstall.sh`.
+To uninstall navigate to the directory, where the tarball was
+unpacked, and run `sudo ./uninstall.sh`.
 
 _Once Tridash is installed, the directory to which the tarball was
 unpacked can be removed._
 
 ## Building from source
 
-The following build instructions are for Unix-like systems (Linux and
-Mac Os X/macOS) only. Build instructions specifically for windows will
-follow. For now use [Cygwin](https://www.cygwin.com) or
-[MinGW](http://www.mingw.org) to build on Windows.
+The `README.md` file, in the source distribution, contains build
+instructions for Linux and Unix-like systems. Download the
+`tridash-*.tar.gz` tarball, from the
+[releases](github.com/alex-gutev/tridash/releases), rather than the
+raw source code as it contains a generated `configure` script whereas
+if you download the source code, or clone the repository, you'll have
+to generate the `configure` script yourself using
+[autoconf](https://www.gnu.org/software/autoconf/).
 
-### Perequisites
+### Building without Make
 
-1. A Common Lisp compiler is required to build the
-   source. [SBCL](www.sbcl.org) and [CCL](ccl.clozure.com) are
-   supported, however other Common Lisp implementations may work as
-   well.
+The following instructions are for building the Tridash compiler
+directly without using the makefile. This is useful for systems which
+do not provide a `make` executable or a shell compatible with the
+Bourne shell, such as Windows.
 
-2. [Quicklisp](www.quicklisp.org) is required to download the
-   dependencies.
+The same prerequisites apply, you'll need a Common Lisp compiler, such
+as [SBCL](http://www.sbcl.org), and you'll need
+[Quicklisp](https://www.quicklisp.org/beta/). Consult the README for
+more information.
 
-### Building
+1. Run SBCL or the Common Lisp implementation of your choice, making
+   sure to load the `tridash.asd` file:
 
-1. Clone the github repository to your system:
+   `sbcl --load tridash.asd`
 
-   ```sh
-   git clone https://github.com/alex-gutev/tridash.git
-   ```
+   This should launch the Common Lisp REPL.
 
-2. Navigate to the directory where you cloned the repository and run:
+2. Run `(ql:quickload :tridash)` in the REPL.
+3. Run `(asdf:make :tridash)` to compile the `tridashc` executable. If
+   all went well the `tridashc` executable should have been created in
+   the same directory. _Your Common Lisp implementation may exit after
+   creating the executable._
 
-   ```sh
-   make
-   ```
+#### Changing the Paths
 
-   This builds the Tridash compiler executable, to `build/tridashc`
-   using the SBCL compiler. If you'd like to use a different Common
-   Lisp compiler or `sbcl` is not in your `PATH` environment variable
-   run:
+This builds a `tridashc` executable, with the builtin module search
+paths set to `/usr/local/share/tridash/modules`,
+`/usr/share/tridash/modules` and `~/.tridash/modules` and the runtime
+library path set to
+`/usr/local/share/tridash/backends/javascript/tridash.js`. These paths
+can be changed with the `TRIDASH_MODULE_PATHS` environment variable,
+which contains a semicolon `;` separated list of paths to search for
+modules, and `TRIDASH_JS_RUNTIME` which contains the full path to the
+Tridash JavaScript runtime library.
 
-   ```sh
-   make LISP=<path-to-lisp>
-   ```
+Alternatively, the builtin paths can be changed between steps 2 and 3,
+prior to compiling the executable. This requires some knowledge of
+Common Lisp. To change the module search paths, set the variable
+`tridash::*module-search-paths*` to a list of `pathname` objects of the module
+directories. For example (in the Common Lisp REPL):
 
-   where `<path-to-lisp>` is replaced with the path to the Common Lisp
-   compiler.
-
-3. To install the Tridash compiler to the `/usr/local` prefix run:
-
-	```sh
-	sudo make install
-	```
-
-	To install the Tridash compiler at another prefix,
-    `PREFIX=<prefix>` has to be appended to the `make` command in step
-    2, and step 3 has to be run as follows:
-
-	```sh
-	sudo make PREFIX=<prefix> install
-	```
-
-	_The prefix has to be set at the compilation step since, the
-    module search paths and the runtime library path is embedded in
-    the executable_.
-
-### Uninstall
-
-The Tridash compiler can be removed from your system by running the
-following command in the directory where the repository was cloned:
-
-```sh
-sudo make uninstall
+```lisp
+(setf tridash::*module-search-paths*
+       (list #p"/usr/local/share/tridash/modules"
+	         #p"/usr/share/tridash/modules"
+			 #p"~/.tridash/modules"))
 ```
 
-If the compiler was installed at a different prefix, run the following
-command:
+To change the path to the JavaScript runtime library, set the
+`tridash.backend.js::*runtime-library-path*` to the `pathname` object
+corresponding to the runtime library path:
 
-```sh
-sudo make PREFIX=<prefix> uninstall
+```lisp
+(setf tridash.backend.js::*runtime-library-path*
+      #p"/usr/local/share/tridash/backends/javascript/tridash.js)
 ```
-
-where `<prefix>` is the prefix to which the compiler was installed.
