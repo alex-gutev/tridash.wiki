@@ -1,8 +1,8 @@
 # Subnodes
 
 We've already encountered subnodes in the previous tutorials, however
-they were only glanced at. This tutorial explains subnodes in details
-and demonstrates how you can create subnodes of your own node. This
+they were only glanced at. This tutorial explains subnodes in detail
+and demonstrates how you can create subnodes of your own nodes. This
 will be used to fix the second issue in our budgeting application.
 
 ## Subnodes in Depth
@@ -55,24 +55,25 @@ y -> parent.key2
 ## Subnodes in Meta-nodes
 
 A meta-node can evaluate to a dictionary, by establishing an explicit
-binding between a node to a subnode of the meta-node. The meta-node
-can be referenced explicitly within its body by the special `self`
-node, introduced in [Tutorial 4](tutorial-4). Thus to create a
-meta-node which evaluates to a dictionary of values, bind to a subnode
-of `self`, e.g. `x -> self.x`.
+binding to a subnode of the meta-node. The meta-node can be referenced
+explicitly within its body by the special `self` node, introduced in
+[Tutorial 4](tutorial-4). Thus to create a meta-node which evaluates
+to a dictionary of values, bind to a subnode of `self`, e.g. `x ->
+self.x`.
 
 _**Note**: If there is an explicit binding to `self`, the meta-node no
 longer evaluates to the value of the last node in its body._
 
 The following is an example of a meta-node which takes two arguments
-and evaluates to a dictionary with two entries: `sum` -- the sum of
-the two arguments and `difference` -- the difference of the two
+and evaluates to a dictionary with two entries: `sum` &mdash; the sum of
+the two arguments and `difference` &mdash; the difference of the two
 arguments.
 
 ```
-sum-diff(a,b):
+sum-diff(a,b): {
    a + b -> self.sum
    a - b -> self.difference
+}
 ```
 
 ## Fixing Issue #2 in Budgeting Application
@@ -86,21 +87,21 @@ reports "Within Budget".
 One simple way to fix this issue is to check whether the values of
 `budget`, `food`, `electricity` and `water` are greater than `0`,
 using the `case` operator. But rather than writing a `case` expression
-for each node, the parsing validation logic can be encapsulated in a
-meta-node.
+for each node, the parsing and validation logic can be encapsulated in
+a meta-node.
 
 The `validate` meta-node takes a single argument `x`, attempts to
-parse an integer from `x`, and checks that the parsed integer is
+parse an real-number from `x`, and checks that the parsed number is
 greater than or equal to zero. The error handling convention of
 indicating failure with the `fail` subnode will be followed.
 
 The first step in the implementation of the meta-node is to parse the
 integer from the argument and return it in the `value` subnode. This
-is achieved using the `parse-int` meta-node as in the previous
+is achieved using the `parse-real` meta-node as in the previous
 tutorial.
 
 ```
-parse-int(x) -> parse-x
+parse-real(x) -> parse-x
 parse-x.value -> self.value
 ```
 
@@ -108,14 +109,14 @@ The `value` subnode is bound directly to `self.value`, i.e. not using
 the `?->` operator, since failure is indicated by binding to the
 `self.fail` node. If the `?->` operator were used, no updating of
 values would occur, in any instances of `validate` and their
-observers, in the case that `parse-int` fails, which is not
+observers, in the case that `parse-real` fails, which is not
 desirable. It is desirable to leave it up to the code making use of
 `validate` to determine whether values should be updated if `validate`
 fails.
 
 The next step is to perform the actual validation, i.e. to indicate
 failure if `x` is less than `0`. Failure should also be indicated if
-`parse-int` failed thus the `self.fail` node should be true if either
+`parse-real` failed thus the `self.fail` node should be true if either
 `parse-x.fail` is true or `parse-x.value < 0`. This is implemented by the
 following:
 
@@ -130,13 +131,13 @@ The full implementation of the `validate` meta-node is the following:
 
 ```
 validate(x) : {
-  parse-int(x) -> parse-x
+  parse-real(x) -> parse-x
   parse-x.value -> self.value
   parse-x.fail or parse-x.value < 0 -> self.fail
 }
 ```
 
-To fix the second issue our application, `parse-int` can be replaced
+To fix the second issue with our application, `parse-real` can be replaced
 with `validate` in the bindings to `parse-budget`, `parse-food`,
 `parse-electricity` and `parse-water`.
 
@@ -147,19 +148,19 @@ validate(in-electricity) -> parse-electricity
 validate(in-water) -> parse-water
 ```
 
-The error message can also be changed to specifically specify that a
-positive integer should be entered.
+The error message can also be changed to specify that a
+positive number should be entered.
 
 ```
-"Please enter a valid integer >= 0" -> error-message
+"Please enter a valid number >= 0" -> error-message
 ```
 
 The remainder of the application is left unchanged.
 
 ### Let's try it out
 
-Build and run the application, and negative values in some of the
-fields:
+Build and run the application, and enter negative values in some of
+the fields:
 
 ![Snapshot showing a negative value entered in the electricity
 field. The total is not recomputed, instead an error message is
