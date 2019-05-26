@@ -96,8 +96,7 @@ Thus the above can be rewritten as:
 parse-int(input) ?-> x
 ```
 
-
-## Fixing the First Issue
+# Fixing the First Issue
 
 To fix the issue in the application, nodes have to be created which
 store the string contents of the input fields. These will have the
@@ -227,6 +226,68 @@ try to make the background of the text fields change to "red" if
 non-numeric values are entered in them. Hint to change the background
 colour of an element use `style.backgroundColor` subnode.
 
+## Initial Values
+
+The issue with non-numeric data being entered in the text fields is
+fixed, however there is still an issue with the initial values. The
+initial values of the text input fields are empty and thus the values
+of the nodes `budget`, `food`, `electricity` and `water` are initially
+empty (`null`). This results in behaviour which is not entirely
+correct, until a numeric value is entered in all the input fields. In
+this application the total is not computed until a value is entered in
+all text fields, however the message "Within Budget" is
+displayed. Furthermore, it is displayed in black as the color in which
+it should be displayed cannot be computed until the total has been
+computed. To fix this issue we'll give each node an initial value.
+
+A node may be given an initial value, which is set as soon as the
+application is launched. The setting of the initial value is treated
+as a value update, the same as any node value update, from
+`null`. Binding a node to a constant value is interpreted as giving it
+an initial or default value.
+
+```
+0 -> x
+```
+
+In the above example node `x` is given the initial value `0`. Nodes
+can also be given initial values which involve more complicated
+expressions and even reference other nodes, provided they are constant
+nodes. Constant nodes are nodes with a constant value, that does not
+change throughout the execution of the application. In-effect constant
+nodes only have an initial value and do not depend on the values of
+other non-constant nodes. The `error-message` node, seen earlier in
+[Error Feedback](#error-feedback), is an example of a constant node.
+
+Let's give each of the `in-budget`, `in-food`, `in-electricity` and
+`in-water` nodes an initial value of `0`.
+
+Add the following to the `tridash` script tag in the `ui.html` file:
+
+```
+0 -> in-budget
+0 -> in-food
+0 -> in-electricity
+0 -> in-water
+```
+
+When running the application, the contents of all the text fields
+should immediately be initialized to `0`.
+
+![Snapshot of initial state of application. All fields are initialized
+to 0 and the "Budget Exceeded" message is displayed in
+red.](img/tutorial5/snap4.png)
+
+Since we gave initial values to the `in-*` nodes, and there is an
+implicit two-way binding between these nodes and the contents of the
+text fields, the contents of the text fields are immediately
+initialized to `0`. This demonstrates that the setting of the initial
+node value is treated the same as any other node value update.
+
+Had we instead given the initial values to the `budget`, `food`,
+`electricity` and `water` nodes directly, the initial values would not
+be reflected in the input fields.
+
 ## Summary
 
 In this tutorial you were introduced to the error handling idioms:
@@ -235,6 +296,7 @@ In this tutorial you were introduced to the error handling idioms:
 - The use of short-circuiting bindings to prevent the values of nodes
   being updated in the case of erroneous input.
 - The `?->` and `|-` operators for simplifying error handling code.
+- How to give nodes initial values.
 
 ***
 
