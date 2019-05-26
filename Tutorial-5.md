@@ -175,7 +175,7 @@ be achieved using the case functor:
 
 ```
 case(
-  parse-budget.fail : "Please enter a valid integer",
+  parse-budget.fail : "Please enter a valid number",
   ""
 ) -> error-budget
 ```
@@ -191,7 +191,7 @@ the user:
 
 ```
 # Error Message
-"Please enter a valid integer" -> error-message
+"Please enter a valid number" -> error-message
 
 # Error Feedback
 parse-budget.fail |- error-message -> error-budget
