@@ -6,43 +6,39 @@ the text fields, for the budget and expenses, or some fields are left
 empty, the resulting total is `NaN`. Worse still the application
 doesn't check for invalid numeric data such as negative numbers.
 
-This tutorial will address the following two points:
+The following functionality has to be implemented:
 
    1. Check whether data entered in the text fields is actually
       numeric data. If not print an appropriate error message.
    2. Validate the numeric data, check that the numbers entered are
       all positive.
 
-# Value and Fail Subnodes
+## Value and Fail Subnodes
 
-To address point 1. there are two builtin in meta-nodes `parse-int`
-and `parse-real`. These are actually ordinary meta-nodes defined in
-the core module, the source of which is located at
-`/usr/local/share/tridash/modules/core.trd` (_The location may vary
-depending on where tridash is installed_). These two meta-nodes
-attempt to parse an integer and real-valued number, respectively, from
-their arguments. Instances of these meta-nodes have two subnodes
-`value`, which contains the actual parsed value if successful, and
-`fail` which is true if there was an error parsing the number, false
-if parsing was successful.
+To address point 1. there is a builtin meta-node `parse-real`, which
+attempts to parse a real-valued number from its argument. Instances of the meta-node contain two subnodes:
+
+   - `value` -- containing the parsed value if successful.
+   - `fail` -- true if there was an error parsing a numeric value from
+     the argument, false if parsing was successful.
 
 Thus to obtain the actual parsed numeric value, the `value` subnode,
-of the `parse-int`/`parse-real` instance node has to be referenced
-rather than referencing the instance directly.
+of the `parse-real` instance node has to be referenced rather than
+referencing the instance directly.
 
 ```
-parse-int(input).value -> x
+parse-real(input).value -> x
 ```
 
 However it also has to be checked that parsing was successful, which
 is done by checking whether the `fail` subnode is true. Thus to avoid
 having `x` evaluate to `NaN`, the value of `fail` can be checked, and
 only if it is false will `x` evaluate to the value of
-`parse-int(input).value` otherwise it will evaluate to some "default"
+`parse-int(input).value`, otherwise it will evaluate to some "default"
 value, e.g. `0`. This can achieved using the `case` functor:
 
 ```
-parse-int(input) -> parse-input
+parse-real(input) -> parse-input
 
 case(
   not(parse-input.fail) : parse-input.value,
@@ -58,8 +54,9 @@ entry is tedious. In-fact we had to create a whole new node
 `parse-input` to avoid having to type `parse-int(input)` multiple
 times. Furthermore, `0` is not exactly an appropriate "default" value,
 as this will cause the value of the total to change, which is not
-desired. What is desired is for the total and exceeding status to only
-be updated if parsing was successful, and not if parsing failed.
+desired. What is desired is for the total and the message to only be
+updated if parsing was successful. The current total and message
+should be retained if parsing fails.
 
 ## Short-Circuiting Bindings
 
@@ -79,7 +76,7 @@ value of `x` will not trigger changes in the value of `y`.
 This can be utilized to fix the first issue in the following manner:
 
 ```
-parse-int(input) -> parse-input
+parse-real(input) -> parse-input
 not(parse-input.fail) -> (parse-input.value -> x)
 ```
 
@@ -93,20 +90,20 @@ user-defined macro-nodes will be added in a future release._
 Thus the above can be rewritten as:
 
 ```
-parse-int(input) ?-> x
+parse-real(input) ?-> x
 ```
 
-# Fixing the First Issue
+## Fixing the First Issue
 
-To fix the issue in the application, nodes have to be created which
-store the string contents of the input fields. These will have the
+To fix the first issue with the application, nodes have to be created
+to store the string contents of the input fields. These will have the
 same identifiers as the nodes storing the parsed numeric values,
 however prefixed with `in-`.
 
-Replace `int(budget)`, `int(food)`, `int(electricity)` and
-`int(water)` with `in-budget`, `in-food`, `in-electricity` and
+Replace `real(budget)`, `real(food)`, `real(electricity)` and
+`real(water)` with `in-budget`, `in-food`, `in-electricity` and
 `in-water`, respectively, in the inline bindings of the `value`
-attribute of the input fields.
+attributes of the input fields.
 
 ```html
 <p><label>Budget: <input value="<% in-budget %>" /></label></p>
@@ -119,17 +116,17 @@ attribute of the input fields.
 Insert the following in the Tridash script tag at the top of the file:
 
 ```
-parse-int(in-budget) -> parse-budget
-parse-int(in-food) -> parse-food
-parse-int(in-electricity) -> parse-electricity
-parse-int(in-water) -> parse-water
+parse-real(in-budget) -> parse-budget
+parse-real(in-food) -> parse-food
+parse-real(in-electricity) -> parse-electricity
+parse-real(in-water) -> parse-water
 ```
 
-This simply binds the `parse-int` instances to nodes in order to
-avoiding retyping the full `parse-int` expression.
+This simply binds the `parse-real` instances to nodes in order to
+avoiding retyping the full `parse-real` expression.
 
 And finally add the following, which establishes the bindings of the
-`parse-int` instances to the nodes which store the parsed numeric
+`parse-real` instances to the nodes which store the parsed numeric
 values, namely `budget`, `food`, `electricity`, `water`.
 
 ```
@@ -146,13 +143,13 @@ values if parsing was successful.
 ### Let's try it out
 
 Enter valid numbers in all the text fields and then change the
-contents one of the text fields to garbage:
+contents of one the text fields to a non-numeric value:
 
 ![Snapshot of application with the contents of the electricity text
-field set to garbage. Neither the total displayed, nor the message nor
-the colour have changed.](img/tutorial5/snap1.png)
+field set to a non-numeric value. Neither the total displayed, nor the
+message nor the color have changed.](img/tutorial5/snap1.png)
 
-The displayed total, message and colour are unchanged, unlike in the
+The total, message and color are unchanged, unlike in the
 previous tutorials where the total changed to `NaN`.
 
 ## Error Feedback
@@ -162,7 +159,7 @@ entered in the text fields, there is no feedback to the user that
 something is wrong.
 
 We'd like to display error messages next to each text field, thus
-we'll change the contents of the file to the following:
+we'll change the body of the HTML file to the following:
 
 ```html
       <p><label>Budget: <input value="<% in-budget %>" /></label> <% error-budget %></p>
@@ -189,7 +186,8 @@ argument only if the first argument is true. The `|-` meta-node is
 also registered as an infix operator thus can be written between its
 arguments.
 
-Thus the following can be added to the script tag to show user feedback.
+Add the following to the script tag in order to display feedback to
+the user:
 
 ```
 # Error Message
@@ -204,7 +202,7 @@ parse-electricity.fail |- error-message -> error-electricity
 
 ### Let's try it out
 
-Build an run the application. Enter some non-numeric value in some of
+Build and run the application. Enter some non-numeric value in some of
 the text input fields.
 
 ![Snapshot of application showing error feedback on input fields where
@@ -219,12 +217,12 @@ Now try changing the input fields back to numeric values.
 numeric values.](img/tutorial5/snap3.png)
 
 The error messages disappear and the application resumes as normal,
-computing the new total and adjusting the colour.
+computing the new total and adjusting the color.
 
-This fixes the first issue in our application. As an exercise you can
-try to make the background of the text fields change to "red" if
+This fixes the first issue with our application. As an exercise you
+can try to make the background of the text fields change to "red" if
 non-numeric values are entered in them. Hint to change the background
-colour of an element use `style.backgroundColor` subnode.
+colour of an element use the `style.backgroundColor` subnode.
 
 ## Initial Values
 
@@ -235,16 +233,15 @@ of the nodes `budget`, `food`, `electricity` and `water` are initially
 empty (`null`). This results in behaviour which is not entirely
 correct, until a numeric value is entered in all the input fields. In
 this application the total is not computed until a value is entered in
-all text fields, however the message "Within Budget" is
-displayed. Furthermore, it is displayed in black as the color in which
-it should be displayed cannot be computed until the total has been
-computed. To fix this issue we'll give each node an initial value.
+all text fields, however the message "Within Budget" is displayed,
+even if the subtotal of the fields, in which a value has been entered,
+exceeds the budget.
 
 A node may be given an initial value, which is set as soon as the
 application is launched. The setting of the initial value is treated
 as a value update, the same as any node value update, from
 `null`. Binding a node to a constant value is interpreted as giving it
-an initial or default value.
+an initial value.
 
 ```
 0 -> x
@@ -271,8 +268,8 @@ Add the following to the `tridash` script tag in the `ui.html` file:
 0 -> in-water
 ```
 
-When running the application, the contents of all the text fields
-should immediately be initialized to `0`.
+When running the application all text fields will be initialized to
+the value `0`.
 
 ![Snapshot of initial state of application. All fields are initialized
 to 0 and the "Budget Exceeded" message is displayed in
@@ -290,13 +287,14 @@ be reflected in the input fields.
 
 ## Summary
 
-In this tutorial you were introduced to the error handling idioms:
+In this tutorial you were introduced to the following error handling
+idioms:
 
 - The use of `fail` subnodes to indicate the failure of an operation.
 - The use of short-circuiting bindings to prevent the values of nodes
-  being updated in the case of erroneous input.
+  being updated in the case of failure.
 - The `?->` and `|-` operators for simplifying error handling code.
-- How to give nodes initial values.
+- Initial values.
 
 ***
 
