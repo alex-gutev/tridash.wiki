@@ -5,13 +5,13 @@ language.
 
 ## Nodes
 
-A Tridash program is made up of a number of components called nodes
-which hold a particular value, referred to as the node's state, at a
-given moment in time. Node's are loosely analogous to variables in
-other languages.
+A Tridash program is made up of a number of components called nodes,
+which are loosely analogous to variables in other languages. Each node
+holds a particular value, at a given moment in time, which comprises
+the node's state.
 
 Nodes are created the first time they are referenced. Most nodes are
-explicitly referenced by their identifiers, which consists of any
+explicitly referenced by their identifiers, which can consist of any
 sequence of alphanumeric characters excluding whitespace, parenthesis
 `(` and `)`, braces `{` and `}`, quotes and the following special
 characters: `;`, `,`, `.`, `#`. A node identifier must consist of at
@@ -41,7 +41,10 @@ In the above example, a binding is established between node `a` and
 node `b`. The result is that when the value of `a` changes, the value
 of `b` is automatically updated to match the value of `a`. This kind
 of binding is known as a simple binding, since a node is simply set to
-the value of another node.
+the value of another node. Node `a` is referred to as a dependency
+node of `b`, since `b`'s value depends on the value of `a` and `b` is
+referred to as an observer node of `a` since it actively observes its
+value.
 
 The binding established in the example, above, is one-way, since data
 flows only from `a` to `b` and not from `b` to `a`. This means that
@@ -58,13 +61,13 @@ the binding becomes a two-way binding and the value of each node is
 updated when the value of the other node changes.
 
 **Note:** The spaces between the node identifiers and the bind `->`
-operator are mandatory since `a->b` is interpreted as a single node
+operator are mandatory since `a&#8209;>b` is interpreted as a single node
 identifier.
 
 ## First Application
 
 In this tutorial we will build a simple application which asks for the
-user's name and displays the message "Hello " followed by the name.
+user's name and displays a personalized "Hello: " message.
 
 This tutorial targets the JavaScript backend and makes use of HTML for
 the user interface.
@@ -91,7 +94,7 @@ the following contents:
 ```
 
 Most of the file is HTML boilerplate, the interesting part is within
-the tridash `script` tag. Script tags with the language attribute
+the Tridash `script` tag. Script tags with the language attribute
 equal to `tridash` are interpreted as Tridash code.
 
 The Tridash code consists of two explicit binding
@@ -120,23 +123,23 @@ HTML attribute, of the element, with the same name as the subnode
 identifier is referenced. Referencing attributes of HTML elements,
 from Tridash, allows the attributes to be bound to Tridash nodes.
 
-Thus the node `self.input-name.value` references the `value` attribute of
-the HTML element with ID `input-name`. This node is bound to the node
-`name`. The result of the binding is that whenever the value of
-`input-name.value` changes, the value of `name` is set to it. In other
-words, whenever text is entered into the input element, the value of
-`name` is automatically updated to the text entered.
+The node `self.input-name.value`, which references the `value`
+attribute of the HTML element with ID `input-name`, is bound to the
+node `name`. Thus whenever the value of `input-name.value` changes,
+the value of `name` is set to it. In other words, whenever text is
+entered in the input element, the value of `name` is automatically set
+to the text entered.
 
 In the second declaration, the `name` node is bound to the
-`self.span-name.textContent` node. `self.span-name` is reference to
-the HTML `span` element with ID `span-name`, further down the
-file. Thus `self.span-name.textContent` references the `textContent`
-attribute, i.e. the content, of the `span` element. The result of this
+`self.span-name.textContent` node. `self.span-name` references the
+HTML `span` element with ID `span-name`, further down the file, with
+the node `self.span-name.textContent` referencing the `textContent`
+attribute, i.e. the content, of the element. The result of this
 binding is that whenever the value of the `name` node changes, its
-value is displayed in the `span` element. As mentioned
-earlier, the value of the `name` node is automatically set to the text
-entered in the `input` element, thus the value entered in the `input`
-element is displayed in the `span` element.
+value is displayed in the `span` element. As mentioned earlier, the
+value of the `name` node is automatically set to the text entered in
+the `input` element, thus the value entered in the `input` element is
+displayed in the `span` element.
 
 The application we've just written, simply prompts the user for
 his/her name and displays "Hello " followed by the user's name
@@ -159,15 +162,15 @@ after `tridashc`, in this case there is one source
 `--output-file` option, in this case `hello.html`.
 
 The syntax `: <option>=<value>` is used to set options which affect
-how the last source file, listed before `:`, is processed. Multiple
+how the last source file listed before the `:` is processed. Multiple
 options can be set by separating the options with a comma `,`. In the
 command, above, `: node-name=ui` sets the `node-name` option to `ui`
 for the source file `hello-ui.html`. The `node-name` option sets the
 identifier of the node, with which, the contents of the HTML file can
 be referenced later. In effect a special HTML component node `ui` is
 created, which serves to reference the HTML contents of the file.
-_The `self` node references the HTML component node of the current
-file_.
+_The `self` node, when occurring within an HTML, references the HTML
+component node of the current file_.
 
 The `-p option=value` command-line options sets various options
 related to the compilation output. The first option `type`, sets the
@@ -191,11 +194,10 @@ enabled. You should see something similar to the following:
 
 ![Initial snapshot of application showing name prompt.](img/tutorial1/snap1.png)
 
-Try entering some text in the text field, _and hit enter afterwards_:
+Try entering some text in the text field, and press enter afterwards:
 
-![Snapshot after entering some text in the text field. The message
-"Hello " followed by the text entered is displayed below the
-prompt.](img/tutorial1/snap2.png)
+![Snapshot after entering "John" in the text field. The message "Hello
+John" is displayed below the prompt.](img/tutorial1/snap2.png)
 
 Notice that the text entered appears next to the "Hello " message
 underneath the text field. This is due to the binding of the text
@@ -204,14 +206,13 @@ contents of the `span` element placed adjacent to the "Hello " text.
 
 Now try changing the text entered in the text field:
 
-![Snapshot after changing the text entered, showing that the message
-beneath the prompt updates to the new text
-entered.](img/tutorial1/snap3.png)
+![Snapshot after changing the text to "John Doe", showing that the
+message beneath the prompt changes to "Hello John
+Doe".](img/tutorial1/snap3.png)
 
 The text next to "Hello " changes to match the contents of the text
-field. This demonstrates the automatic updating of the a node's state
-when the state of its dependent nodes, the nodes to which it is bound,
-changes.
+field. This demonstrates the automatic updating of a node's state when
+the state of its dependency nodes changes.
 
 When the state (the contents) of the text field changes, the state of
 the `name` node is updated to the text entered in the field, and the
