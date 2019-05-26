@@ -9,7 +9,7 @@ in a lower-level language.
 
 ## Definition Operator
 
-New functions, referred to as `meta-nodes`, are defined using the
+New functions, referred to as meta-nodes, are defined using the
 special `:` operator, which has the following syntax:
 
 ```
@@ -18,16 +18,16 @@ function(arg1, arg2, ...) : {
 }
 ```
 
-The left-hand side consists of the function name (`function`) followed
-by the argument list in brackets, where each item (`arg1`, `arg2`,
-...) is the name of the node to which the argument at that position is
+The left-hand side contains the function name (`function`) followed by
+the argument list in brackets, where each item (`arg1`, `arg2`, ...)
+is the name of the node to which the argument at that position is
 bound.
 
 The right-hand side, of the `:` operator, contains the declarations
 making up the body of the function, which may consist of any Tridash
 node declaration. As with global node declarations, nodes are
-implicitly created when they are first referenced. These nodes are,
-however, local to the scope of the meta-node body and cannot be
+implicitly created when they are first referenced. However, these
+nodes are local to the scope of the meta-node body and cannot be
 referenced from outside the meta-node. Furthermore the scope of the
 meta-node's body does not inherit the nodes declared in the outer
 scope. This means that if a global node `x` is declared, and a node
@@ -37,15 +37,16 @@ first reference) and not the global node. A global node `x` can be
 referenced from within a meta-node using `..(x)` where `..` is the
 outer node reference operator (_more on this later_).
 
-The curly braces `{`, and `}` simply group a set of node declarations
-into a single node declaration. Functor expressions with the meta-node
-as an operator, referred to as meta-node instances, evaluate to the
-value of the last node in the list, before the closing `}` curly
-brace. If the function consists of a single declaration the curly
-braces may be omitted. Alternatively an explicit binding to the
-meta-node can be established, using the `self` node. In that case the
-value of the meta-node instance is the value of the node to which the
-`self` node is bound, rather than the last node in the body.
+Expressions, with the meta-node as an operator, evaluate to the value
+of the last node in the `declarations` list comprising the body. The
+curly braces `{` and `}` are optional if the meta-node body consists
+of a single declaration.
+
+Alternatively an explicit binding to the meta-node, which is
+referenced by the `self` node, can be established. In that case the
+value of the expression, with the meta-node as the operator, is the
+value of the node to which the `self` node is bound, rather than the
+last node in the body.
 
 ### Examples:
 
@@ -56,14 +57,14 @@ add(x, y) : x + y
 ```
 
 _The line beginning with `#` is a comment. Comments are preceded by a
-`#` and extend to the end of the line._
+`#` and extend till the end of the line._
 
 In the example, above, a meta-node `add` is declared which takes two
 arguments, bound to the local nodes `x` and `y`. The function body
-consists of a single node declaration (hence why the curly braces were
+consists of a single node declaration (hence the curly braces were
 omitted) `x + y` which creates a functor node that computes the sum of
-`x` and `y`. The meta-node evaluates to the value of `x + y` since it
-is the last node in its body.
+`x` and `y`. The meta-node expression evaluates to the value of `x +
+y` since it is the last node in the body.
 
 The following examples demonstrate recursive meta-nodes:
 
@@ -77,7 +78,6 @@ factorial(n) : {
   )
 }
 ```
-
 
 The following example demonstrates tail-recursive
 meta-nodes. Tail-recursive meta-nodes are guaranteed to use a constant
@@ -136,14 +136,15 @@ lerp(a, b, alpha) : lo + alpha * (b - a)
 The value of the meta-node is the value between `a` and `b` at the
 fraction `alpha`.
 
-This function will be applied on the individual red green and blue
-components of the color to produce the in-between color. But first
-lets create another handy meta-node to produce a CSS RGB color string
-out of red, green and blue values:
+Let's write another handy meta-node for creating a CSS `hsl` color
+string out of hue, saturation and lightness components.
+
+_Interpolation is done in the HSL color space, rather than the RGB
+color space as it provides better results._
 
 ```
-make-color(red, green, blue) :
-   "rgb(" + red + "," + green + "," + blue + ")"
+make-color(h, s, l) :
+   "rgb(" + h + "," + s + "%," + l + "%)"
 ```
 
 The next step is to compute the interpolation coefficient `alpha`
@@ -164,23 +165,30 @@ clamp(x, min, max) :
 And compute the coefficient clamped to the range [0, 1].
 
 ```
-clamp(real(total) / limit, 0, 1) -> scale
+clamp((total + 1) / (budget + 1), 0, 1) -> scale
 ```
 
-_`real` is similar to the `int` operator however converts the value of
-its argument to a real-valued (floating-point) number rather than an
-integer._
+_`1` was added to the total and budget to prevent division by zero in
+the case that `budget` is equal to `0`. This obviously does not work
+if `budget` is equal to `-1` however this will be handled in the
+following tutorials._
 
 And now finally we'll compute the color making use of the `lerp`
 meta-node we implemented earlier:
 
 ```
 make-color(
-   lerp(0, 255, scale),
-   lerp(0, 255, 1 - scale),
-   0
+   lerp(0, 120, 1 - scale),
+   90,
+   45
 ) -> color
 ```
+
+The hue is linearly interpolated between green `120` and red `0`,
+depending on where the total lies between `0` and the `budget`. `1 -
+scale` was used as the interpolation coefficient since we want a hue
+closer to red `0`, for a total closer to the budget, `scale` closer to
+`1`, and a hue closer to green `120` for a total closer to `0`.
 
 ### Let's try it out
 
@@ -195,7 +203,7 @@ the budget:
 showing the total and message in bright green.](img/tutorial4/snap1.png)
 
 The color of the total and message is a bright green as in the
-previous tutorials.
+previous tutorial.
 
 Now start increasing the expenses to bring the total closer to the
 budget:
@@ -217,18 +225,18 @@ Now finally increase the expenses till the total exceeds the budget:
 message in a bright red color.](img/tutorial4/snap4.png)
 
 The color of the total and text message changes to a bright red as in
-the previous tutorials.
+the previous tutorial.
 
 ## Summary
 
 In this tutorial you learned how to create your own functions,
-referred to as meta-nodes, which can be used later in functor
-nodes. Furthermore, the functions were written in the same language as
-the binding declarations and can make use of its full feature set.
+referred to as meta-nodes, which can be used later in functor node
+expressions. Furthermore, the functions were written in the same
+language as the binding declarations.
 
 _Functions are referred to as meta-nodes since they are nodes,
-themselves, which describe how other nodes (their instances) are
-created, hence are meta-nodes._
+themselves, which describe how the values of other nodes (referred to
+as meta-node instances) are computed, hence are meta-nodes._
 
 ***
 
