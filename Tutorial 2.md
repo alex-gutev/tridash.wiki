@@ -50,9 +50,9 @@ Begin with the following `ui.html` file:
     </head>
     <body>
       <h1>Budget App</h1>
-      <p><label>Food: <input value="<% int(food) %>" /></label></p>
-      <p><label>Electricity: <input value="<% int(electricity) %>" /></label></p>
-      <p><label>Water: <input value="<% int(water) %>" /></label></p>
+      <p><label>Food: <input value="<% real(food) %>" /></label></p>
+      <p><label>Electricity: <input value="<% real(electricity) %>" /></label></p>
+      <p><label>Water: <input value="<% real(water) %>" /></label></p>
       <p><label><strong>Total:</strong> <input value="<% total %>" readonly></label></p>
     </body>
 </html>
@@ -65,35 +65,36 @@ The body defines an interface with three text input fields for
 entering the amount allocated to "Food", "Electricity" and "Water"
 expenses, and a fourth readonly text field for displaying the total
 amount allocated. Each field is bound, using inline node declarations,
-to the nodes `int(food)`, `int(electricity)`, `int(water)` and `total`
+to the nodes `real(food)`, `real(electricity)`, `real(water)` and `total`
 respectively.
 
 The `total` node is a simple node, similar to the nodes seen in the
 previous tutorial. The remaining nodes are examples of `functor`
-nodes. A functor node consists of an operator applied to zero or more
-arguments. A binding is established between each of the arguments and
-the functor node. Whenever the value of one of the arguments changes,
-the value of the functor node is updated to the result of the
-evaluation of the expression:
+nodes. A functor node consists of an expression, with an operator
+applied to zero or more arguments.
 
 ```
 operator(argument1, argument2, ...)
 ```
 
-In the functor node `int(food)` the operator is `int`, which simply
-converts its single argument to an integer, and the argument is the
-node `food`. With the `int` operator a two-way binding is established
-between the argument and the functor node. The result of this is that
-if another node (not the argument) is bound to the functor node, `node
--> int(argument)`, its value is converted to an integer and the value
-of the argument node is updated to the integer value.
+A binding is established between each of the arguments and the functor
+node. Whenever the value of one of the arguments changes, the
+expression is reevaluated and the value of the functor node is
+updated.
+
+In the functor node `real(food)` the operator is `real`, which simply
+converts its single argument, the node `food`, to a real
+(floating-point) numeric value. With the `real` operator a two-way
+binding is established between the argument and the functor node. The
+result of this is that if another node (not the argument) is bound to
+the functor node, `node -> real(argument)`, its value is converted to
+a real value and the value of the argument node is updated to it.
 
 The value of the input element, in which the amount allocated to food
-is entered, is implicitly bound to `int(food)`. Thus when text is
-entered in the input element, it is converted to an integer and the
-value of the `food` node is set to the integer value. The same is true
+is entered, is implicitly bound to `real(food)`. Thus when text is
+entered in the input element, the value of the `food` node is set to
+the value in text field converted to a real value. The same is true
 for the electricity and water fields.
-
 
 The bulk of the application logic is specified in the Tridash script
 tag at the beginning of the file.
@@ -135,7 +136,7 @@ total is displayed in the text field next to "Total: ". The total
 amount, itself, is updated, whenever the amount in one of the "Food:
 ", "Electricity: " or "Water: " text fields is changed by the user.
 
-**Let's try it out.**
+### Let's try it out
 
 #### Build Configuration File
 
@@ -159,13 +160,14 @@ output:
   main-ui: ui
 ```
 
-The `sources` dictionary entry contains the list of source
-files. Either the path to the source file can be specified directly or
-if there are any source specific options, the source file is specified
-as a dictionary with the path to the file in the `path` entry, and the
-options in the remaining entries. In this application there is one
-source file `ui.html` with one source processing option `node-name`
-set to `ui`.
+The outer structure of the file is a dictionary with two entries
+`sources` and `output`.
+
+The `sources` entry contains the list of source files. Each item in
+the list is either the path to the source file or is a dictionary with
+the path in the `path` entry and the source-specific options in the
+remaining entries. In this application there is one source file
+`ui.html` with one source processing option `node-name` set to `ui`.
 
 The `output` entry is a dictionary containing the output options. The
 `path` entry specifies the `path` to the output file, in
@@ -189,15 +191,15 @@ Open the `app.html` file in a web browser, and enter some
 numbers in the text fields:
 
 ![Snapshot of application after entering some numbers in each field,
-with the total sum displayed next to the Total
+with the total sum displayed in the total
 field.](img/tutorial2/snap1.png)
 
 Notice that the total is computed and displayed in the text field next
 to "Total: ".
 
-_Until you enter a number in all fields you will see the output `NaN`,
-in the text field next to "Total: ". This will be fixed in the
-following tutorials when error handling is introduced._
+_Until you enter a number in all fields you will see `NaN` as the
+output total. This will be fixed in the following tutorials when error
+handling is introduced._
 
 Now try changing some of the amounts allocated:
 
@@ -206,14 +208,14 @@ that the total sum is recomputed and the new sum is
 displayed.](img/tutorial2/snap2.png)
 
 Notice that the total amount allocated is automatically recomputed and
-the new total is displayed next to "Total: ".
+the new total is displayed in the total field.
 
 ### Inline Functors
 
-The application built in this tutorial example can be implemented more
+The application built in this tutorial can be implemented more
 succinctly by replacing the `total` node with `food + electricity +
 water` in the inline node declaration within the `value` attribute of
-the `input` element next to "Total: ".
+the total `input` element.
 
 ```html
 <p><label><strong>Total:</strong> <input value="<% food + electricity + water %>" readonly></label></p>
@@ -226,8 +228,8 @@ nodes.
 
 In this tutorial you learned how to create bindings involving a
 function of the values of two or more nodes. Whenever the value of one
-of the argument nodes changes, the function is re-evaluated to compute
-the new value of the node.
+of the argument nodes changes, the expression is re-evaluated to
+compute the new value of the node.
 
 ***
 
