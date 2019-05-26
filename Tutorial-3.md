@@ -54,20 +54,19 @@ to true, the `case` node evaluates to a `null` value.
 
 ## Budget Application Version 2.0
 
-The feature we would like to implement is the ability to specify a
-limit, the budget, on the total amount of expenses allocated and
-display an appropriate message indicating whether the limit was
-exceeded.
+The feature we would like to implement is the ability to specify the
+budget and display an appropriate message indicating whether the
+budget was exceeded.
 
 We'll need a new input field for specifying the budget and a node in
 which to store it, lets call it `budget`. Add a new text input element
-with its value attribute bound to `int(budget)`, in order to convert
-the string in the text input field to an integer. The input element
-should be something similar to the following (if the node declarations
-are specified inline):
+with its value attribute bound to `real(budget)`, in order to convert
+the string in the text input field to a real numeric value. The input
+element should be something similar to the following (if the node
+declarations are specified inline):
 
 ```html
-<input value="<% int(budget) %>"/>
+<input value="<% real(budget) %>"/>
 ```
 
 Next we'll need to display the message somewhere. A paragraph `p`
@@ -89,14 +88,14 @@ Add the following underneath the element displaying the total.
 
 To simplify the code the node `total` is bound to the total sum
 allocated. Alternatively the functor node `food + electricity + water`
-could have been used directly instead of the node `total`. 
+could have been used directly instead of the node `total`.
 
 _**Note**: there is no difference in efficiency between using the
 `total` node or using the functor node directly. The value of the
 functor node is only computed once, whenever one of its arguments
 changes, even if it is referenced in more than one location._
 
-Add a Tridash script tag (with attribute `language="tridash"`) with the following
+Add a Tridash script tag (attribute `language="tridash"`) with the following
 contents:
 
 ```
@@ -132,11 +131,11 @@ Here's the full `ui.html` file:
     </head>
     <body>
       <h1>Budget</h1>
-      <p><label>Budget: <input value="<% int(budget) %>" /></label></p>
+      <p><label>Budget: <input value="<% real(budget) %>" /></label></p>
       <h2>Expenses:</h2>
-      <p><label>Food: <input value="<% int(food) %>" /></label></p>
-      <p><label>Electricity: <input value="<% int(electricity) %>" /></label></p>
-      <p><label>Water: <input value="<% int(water) %>" /></label></p>
+      <p><label>Food: <input value="<% real(food) %>" /></label></p>
+      <p><label>Electricity: <input value="<% real(electricity) %>" /></label></p>
+      <p><label>Water: <input value="<% real(water) %>" /></label></p>
       <p><label><strong>Total:</strong> <input value="<% total %>" readonly></label></p>
       <hr>
       <p>
@@ -181,12 +180,7 @@ exceed the budget again:
 ![Snapshot showing the "Budget Exceeded!!!" message after the expenses
 are increased to exceed the budget once again.](img/tutorial3/snap3.png)
 
-The message changes back to "Budget Exceeded!!!", demonstrating that
-the value of the `case` functor node is also recomputed if the values
-of any of the value nodes change, even if none of the condition nodes'
-values have changed. Thus a `case` functor node is like any other
-functor node in that its value is automatically recomputed if the
-values of any of its argument nodes change.
+The message changes back to "Budget Exceeded!!!".
 
 ## Improvements
 
@@ -209,12 +203,12 @@ element (next to "Total: ") is given the id `input-total` and the
 paragraph element, in which the message is displayed, is given the
 id `message`.
 
-The value of the `color` node is the value of the color of the text in
-which the total sum and message will be displayed. It should have the
-value "green" when the total is within the budget and the value "red"
-when the total exceeds the budget. This can be achieved by binding to
-a `case` functor node. _The values "green" and "red" are simply CSS
-color strings._
+The `color` node stores the color of the text in which the total sum
+and message will be displayed. It should have the value "green" when
+the total is within the budget and the value "red" when the total
+exceeds the budget. This can be achieved by binding to a `case`
+functor node. _The values "green" and "red" are simply CSS color
+strings._
 
 Add the following to the tridash script tag.
 
@@ -239,7 +233,7 @@ by the `color` subnode of the `style` subnode of the HTML element
 (`style.color`).
 
 The `color` node is bound to the `color` style attribute of the
-elements with the following (add to the tridash script tag):
+elements with the following (add to the Tridash script tag):
 
 ```
 color -> self.input-total.style.color
@@ -269,11 +263,11 @@ Full `ui.html` code:
     </head>
     <body>
       <h1>Budget</h1>
-      <p><label>Budget: <input value="<% int(budget) %>" /></label></p>
+      <p><label>Budget: <input value="<% real(budget) %>" /></label></p>
       <h2>Expenses:</h2>
-      <p><label>Food: <input value="<% int(food) %>" /></label></p>
-      <p><label>Electricity: <input value="<% int(electricity) %>" /></label></p>
-      <p><label>Water: <input value="<% int(water) %>" /></label></p>
+      <p><label>Food: <input value="<% real(food) %>" /></label></p>
+      <p><label>Electricity: <input value="<% real(electricity) %>" /></label></p>
+      <p><label>Water: <input value="<% real(water) %>" /></label></p>
       <p><label><strong>Total:</strong> <input id="input-total" value="<% total %>" readonly></label></p>
       <hr>
       <p id="message">
