@@ -137,13 +137,13 @@ The value of the meta-node is the value between `a` and `b` at the
 fraction `alpha`.
 
 Let's write another handy meta-node for creating a CSS `hsl` color
-string out of hue, saturation and lightness components.
+string out of hue, saturation and luminance components.
 
 _Interpolation is done in the HSL color space, rather than the RGB
 color space as it provides better results._
 
 ```
-make-color(h, s, l) :
+make-hsl(h, s, l) :
    "rgb(" + h + "," + s + "%," + l + "%)"
 ```
 
@@ -177,18 +177,15 @@ And now finally we'll compute the color making use of the `lerp`
 meta-node we implemented earlier:
 
 ```
-make-color(
-   lerp(0, 120, 1 - scale),
+make-hsl(
+   lerp(120, 0, scale),
    90,
    45
 ) -> color
 ```
 
 The hue is linearly interpolated between green `120` and red `0`,
-depending on where the total lies between `0` and the `budget`. `1 -
-scale` was used as the interpolation coefficient since we want a hue
-closer to red `0`, for a total closer to the budget, `scale` closer to
-`1`, and a hue closer to green `120` for a total closer to `0`.
+depending on where the total lies between `0` and the `budget`.
 
 ### Let's try it out
 
