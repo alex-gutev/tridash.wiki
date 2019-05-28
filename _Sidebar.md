@@ -10,6 +10,7 @@
 4. [Writing your own functions](tutorial-4)
 5. [Error Handling](tutorial-5)
 6. [Subnodes](tutorial-6)
+7. [Outer Node References](tutorial-7)
 
 [install-bin]: <./Installation#binaries>
 [install-source]: <./Installation#building-from-source>

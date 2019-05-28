@@ -175,3 +175,7 @@ In this tutorial you learned how to create your own subnodes, and how
 to utilize subnodes to signal failure with a `fail` subnode. This was
 used to add further input validation to the budgeting application,
 thus fixing the second issue.
+
+***
+
+Next: [Tutorial 7: Outer Node References](tutorial-7)
