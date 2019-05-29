@@ -467,10 +467,8 @@ prefix>/share/tridash/modules` to see the full list_:
 | Operator | Precedence | Associativity |
 | -------- | ---------- | ------------- |
 | ->       |         10 | right         |
-| -------- | ---------- | ------------- |
 | or       |         20 | left          |
 | and      |         25 | left          |
-| -------- | ---------- | ------------- |
 | +        |        100 | left          |
 | -        |        100 | left          |
 | *        |        200 | left          |
@@ -550,5 +548,6 @@ the next major release the following will be added:
 
    - Data Structures: lists, maps, etc.
    - Macro System
+   - Higher-Order Meta-Nodes
    - Standard library containing math functions and other necessary
      functions for building real-world applications.
