@@ -11,6 +11,7 @@
 5. [Error Handling](tutorial-5)
 6. [Subnodes](tutorial-6)
 7. [Outer Node References](tutorial-7)
+8. [Modules and Organization](tutorial-8)
 
 [install-bin]: <./Installation#binaries>
 [install-source]: <./Installation#building-from-source>

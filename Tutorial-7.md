@@ -420,3 +420,7 @@ nodes, which are referenced from within the `compute-color` meta-node
 which is responsible for computing the interpolated colour. Further on
 you learned about node attributes and how the `urgent` attribute
 influences which changes in HTML nodes are propagated.
+
+***
+
+Next: [Tutorial 8: Modules and Organization](tutorial-8)
