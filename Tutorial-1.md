@@ -6,6 +6,11 @@ language.
 Prior programming experience is not strictly necessary however would
 be helpful.
 
+The full source code for this tutorial and the following tutorials is
+available at:
+
+<https://github.com/alex-gutev/tridash-tutorials>
+
 ## Nodes
 
 A Tridash program is made up of a number of components called nodes,
