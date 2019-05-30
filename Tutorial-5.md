@@ -162,12 +162,12 @@ We'd like to display error messages next to each text field, thus
 we'll change the body of the HTML file to the following:
 
 ```html
-      <p><label>Budget: <input value="<?@ in-budget ?>" /></label> <?@ error-budget ?></p>
-      <h2>Expenses:</h2>
-      <p><label>Food: <input value="<?@ in-food ?>" /> <?@ error-food ?></label></p>
-      <p><label>Electricity: <input value="<?@ in-electricity ?>" /> <?@ error-electricity ?></label></p>
-      <p><label>Water: <input value="<?@ in-water ?>" /></label> <?@ error-water ?></p>
-      <p><label><strong>Total:</strong> <input id="input-total" value="<?@ total ?>" readonly></label></p>
+<p><label>Budget: <input value="<?@ in-budget ?>" /></label> <?@ error-budget ?></p>
+<h2>Expenses:</h2>
+<p><label>Food: <input value="<?@ in-food ?>" /> <?@ error-food ?></label></p>
+<p><label>Electricity: <input value="<?@ in-electricity ?>" /> <?@ error-electricity ?></label></p>
+<p><label>Water: <input value="<?@ in-water ?>" /></label> <?@ error-water ?></p>
+<p><label><strong>Total:</strong> <input id="input-total" value="<?@ total ?>" readonly></label></p>
 ```
 
 The added `error-` nodes will hold the error message if any. This can
