@@ -62,27 +62,27 @@ We'll need a new input field for specifying the budget and a node in
 which to store it, lets call it `budget`. Add a new text input element
 with its value attribute bound to `real(budget)`, in order to convert
 the string in the text input field to a real numeric value. The input
-element should be something similar to the following (if the node
-declarations are specified inline):
+element should be something similar to the following (if implicit
+bindings are used):
 
 ```html
-<input value="<% real(budget) %>"/>
+<input value="<?@ real(budget) @>"/>
 ```
 
 Next we'll need to display the message somewhere. A paragraph `p`
-element, below the total, will do. We'll use inline bindings to make
+element, below the total, will do. We'll use implicit bindings to make
 the code more succinct, however explicit bindings can be used as well.
 
 Add the following underneath the element displaying the total.
 
 ```html
 <p>
-  <%
+  <?@
     case(
       total < budget : "Within budget.",
       "Budget exceeded!!!"
     )
-  %>
+  @>
 </p>
 ```
 
@@ -95,8 +95,8 @@ _**Note**: there is no difference in efficiency between using the
 functor node is only computed once, whenever one of its arguments
 changes, even if it is referenced in more than one location._
 
-Add a Tridash script tag (attribute `language="tridash"`) with the following
-contents:
+Ensure that there is a Tridash code tag at the top of the file with
+the following contents:
 
 ```
 :import(core)
@@ -119,32 +119,33 @@ exceeded!!!", if the budget has been exceeded.
 Here's the full `ui.html` file:
 
 ```html
+<?
+ :import(core)
+
+ food + electricity + water -> total
+?>
+
 <!doctype html>
 <html>
     <head>
         <title>Budget App</title>
-        <script language="tridash">
-          :import(core)
-
-          food + electricity + water -> total
-        </script>
     </head>
     <body>
       <h1>Budget</h1>
-      <p><label>Budget: <input value="<% real(budget) %>" /></label></p>
+      <p><label>Budget: <input value="<?@ real(budget) ?>" /></label></p>
       <h2>Expenses:</h2>
-      <p><label>Food: <input value="<% real(food) %>" /></label></p>
-      <p><label>Electricity: <input value="<% real(electricity) %>" /></label></p>
-      <p><label>Water: <input value="<% real(water) %>" /></label></p>
-      <p><label><strong>Total:</strong> <input value="<% total %>" readonly></label></p>
+      <p><label>Food: <input value="<?@ real(food) ?>" /></label></p>
+      <p><label>Electricity: <input value="<?@ real(electricity) ?>" /></label></p>
+      <p><label>Water: <input value="<?@ real(water) ?>" /></label></p>
+      <p><label><strong>Total:</strong> <input value="<?@ total ?>" readonly></label></p>
       <hr>
       <p>
-        <%
+        <?@
            case(
              total < budget : "Within budget.",
              "Budget exceeded!!!"
            )
-        %>
+        ?>
       </p>
     </body>
 </html>
@@ -203,14 +204,14 @@ element (next to "Total: ") is given the id `input-total` and the
 paragraph element, in which the message is displayed, is given the
 id `message`.
 
-The `color` node stores the color of the text in which the total sum
+Let's create a node `color` to store the color in which the total sum
 and message will be displayed. It should have the value "green" when
 the total is within the budget and the value "red" when the total
 exceeds the budget. This can be achieved by binding to a `case`
 functor node. _The values "green" and "red" are simply CSS color
 strings._
 
-Add the following to the tridash script tag.
+Add the following to the tridash code tag.
 
 ```
 case(
@@ -224,16 +225,16 @@ than `budget` and "red" otherwise. The case functor node is bound to
 the `color` node.
 
 The `color` node somehow has to be bound to the color of the text in
-the `input-total` input element and in the `message` paragraph. The
-text color is a style attribute of the elements. All style attributes
-are grouped under a single subnode `style` of the HTML element node
-(as is done when referencing style attributes from JavaScript). The
-text color itself is the `color` style attribute, thus is referenced
-by the `color` subnode of the `style` subnode of the HTML element
-(`style.color`).
+the `input-total` input element and in the `message` paragraph
+element. The text color is a style attribute of the elements. All
+style attributes are grouped under a single subnode `style` of the
+HTML element node (as is done when referencing style attributes from
+JavaScript). The text color itself is the `color` style attribute,
+thus is referenced by the `color` subnode of the `style` subnode of
+the HTML element (`style.color`).
 
 The `color` node is bound to the `color` style attribute of the
-elements with the following (add to the Tridash script tag):
+elements with the following (add to the Tridash code tag):
 
 ```
 color -> self.input-total.style.color
@@ -243,40 +244,41 @@ color -> self.message.style.color
 Full `ui.html` code:
 
 ```html
+<?
+ :import(core)
+
+ food + electricity + water -> total
+
+ case(
+     total < budget : "green",
+     "red"
+ ) -> color
+
+ color -> self.input-total.style.color
+ color -> self.message.style.color
+?>
+
 <!doctype html>
 <html>
     <head>
         <title>Budget App</title>
-        <script language="tridash">
-          :import(core)
-
-          food + electricity + water -> total
-
-          case(
-            total < budget : "green",
-            "red"
-          ) -> color
-
-          color -> self.input-total.style.color
-          color -> self.message.style.color
-        </script>
     </head>
     <body>
       <h1>Budget</h1>
-      <p><label>Budget: <input value="<% real(budget) %>" /></label></p>
+      <p><label>Budget: <input value="<?@ real(budget) ?>" /></label></p>
       <h2>Expenses:</h2>
-      <p><label>Food: <input value="<% real(food) %>" /></label></p>
-      <p><label>Electricity: <input value="<% real(electricity) %>" /></label></p>
-      <p><label>Water: <input value="<% real(water) %>" /></label></p>
-      <p><label><strong>Total:</strong> <input id="input-total" value="<% total %>" readonly></label></p>
+      <p><label>Food: <input value="<?@ real(food) ?>" /></label></p>
+      <p><label>Electricity: <input value="<?@ real(electricity) ?>" /></label></p>
+      <p><label>Water: <input value="<?@ real(water) ?>" /></label></p>
+      <p><label><strong>Total:</strong> <input id="input-total" value="<?@ total ?>" readonly></label></p>
       <hr>
       <p id="message">
-        <%
+        <?@
            case(
              total < budget : "Within budget.",
              "Budget exceeded!!!"
            )
-        %>
+        ?>
       </p>
     </body>
 </html>
