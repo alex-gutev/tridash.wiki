@@ -10,8 +10,8 @@ The following functionality has to be implemented:
 
    1. Check whether data entered in the text fields is actually
       numeric data. If not print an appropriate error message.
-   2. Validate the numeric data, check that the numbers entered are
-      all positive.
+   2. Validate the numeric data, checking that the numbers entered are
+      positive.
 
 ## Value and Fail Subnodes
 
@@ -102,18 +102,18 @@ however prefixed with `in-`.
 
 Replace `real(budget)`, `real(food)`, `real(electricity)` and
 `real(water)` with `in-budget`, `in-food`, `in-electricity` and
-`in-water`, respectively, in the inline bindings of the `value`
-attributes of the input fields.
+`in-water`, respectively, in the inline declarations within the
+`value` attributes of the input fields.
 
 ```html
-<p><label>Budget: <input value="<% in-budget %>" /></label></p>
+<p><label>Budget: <input value="<?@ in-budget ?>" /></label></p>
 <h2>Expenses:</h2>
-<p><label>Food: <input value="<% in-food %>" /></label></p>
-<p><label>Electricity: <input value="<% in-electricity %>" /></label></p>
-<p><label>Water: <input value="<% in-water %>" /></label></p>
+<p><label>Food: <input value="<?@ in-food ?>" /></label></p>
+<p><label>Electricity: <input value="<?@ in-electricity ?>" /></label></p>
+<p><label>Water: <input value="<?@ in-water ?>" /></label></p>
 ```
 
-Insert the following in the Tridash script tag at the top of the file:
+Insert the following in the Tridash code tag at the top of the file:
 
 ```
 parse-real(in-budget) -> parse-budget
@@ -162,12 +162,12 @@ We'd like to display error messages next to each text field, thus
 we'll change the body of the HTML file to the following:
 
 ```html
-      <p><label>Budget: <input value="<% in-budget %>" /></label> <% error-budget %></p>
+      <p><label>Budget: <input value="<?@ in-budget ?>" /></label> <?@ error-budget ?></p>
       <h2>Expenses:</h2>
-      <p><label>Food: <input value="<% in-food %>" /> <% error-food %></label></p>
-      <p><label>Electricity: <input value="<% in-electricity %>" /> <% error-electricity %></label></p>
-      <p><label>Water: <input value="<% in-water %>" /></label> <% error-water %></p>
-      <p><label><strong>Total:</strong> <input id="input-total" value="<% total %>" readonly></label></p>
+      <p><label>Food: <input value="<?@ in-food ?>" /> <?@ error-food ?></label></p>
+      <p><label>Electricity: <input value="<?@ in-electricity ?>" /> <?@ error-electricity ?></label></p>
+      <p><label>Water: <input value="<?@ in-water ?>" /></label> <?@ error-water ?></p>
+      <p><label><strong>Total:</strong> <input id="input-total" value="<?@ total ?>" readonly></label></p>
 ```
 
 The added `error-` nodes will hold the error message if any. This can
@@ -186,8 +186,8 @@ argument only if the first argument is true. The `|-` meta-node is
 also registered as an infix operator thus can be written between its
 arguments.
 
-Add the following to the script tag in order to display feedback to
-the user:
+Add the following to the code tag in order to display feedback to the
+user:
 
 ```
 # Error Message
@@ -259,7 +259,7 @@ other non-constant nodes. The `error-message` node, seen earlier in
 Let's give each of the `in-budget`, `in-food`, `in-electricity` and
 `in-water` nodes an initial value of `0`.
 
-Add the following to the `tridash` script tag in the `ui.html` file:
+Add the following to the Tridash code tag in the `ui.html` file:
 
 ```
 0 -> in-budget
