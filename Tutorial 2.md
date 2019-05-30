@@ -38,22 +38,23 @@ amount allocated.
 Begin with the following `ui.html` file:
 
 ```html
+<?
+ :import(core)
+
+ food + electricity + water -> total
+?>
+
 <!doctype html>
 <html>
     <head>
         <title>Budget App</title>
-        <script language="tridash">
-          :import(core)
-
-          food + electricity + water -> total
-        </script>
     </head>
     <body>
       <h1>Budget App</h1>
-      <p><label>Food: <input value="<% real(food) %>" /></label></p>
-      <p><label>Electricity: <input value="<% real(electricity) %>" /></label></p>
-      <p><label>Water: <input value="<% real(water) %>" /></label></p>
-      <p><label><strong>Total:</strong> <input value="<% total %>" readonly></label></p>
+      <p><label>Food: <input value="<?@ real(food) ?>" /></label></p>
+      <p><label>Electricity: <input value="<?@ real(electricity) ?>" /></label></p>
+      <p><label>Water: <input value="<?@ real(water) ?>" /></label></p>
+      <p><label><strong>Total:</strong> <input value="<?@ total ?>" readonly></label></p>
     </body>
 </html>
 ```
@@ -64,8 +65,8 @@ now.
 The body defines an interface with three text input fields for
 entering the amount allocated to "Food", "Electricity" and "Water"
 expenses, and a fourth readonly text field for displaying the total
-amount allocated. Each field is bound, using inline node declarations,
-to the nodes `real(food)`, `real(electricity)`, `real(water)` and `total`
+amount allocated. Each field is bound, using implicit bindings, to the
+nodes `real(food)`, `real(electricity)`, `real(water)` and `total`
 respectively.
 
 The `total` node is a simple node, similar to the nodes seen in the
@@ -96,13 +97,13 @@ entered in the input element, the value of the `food` node is set to
 the value in text field converted to a real value. The same is true
 for the electricity and water fields.
 
-The bulk of the application logic is specified in the Tridash script
-tag at the beginning of the file.
+The bulk of the application logic is specified in the Tridash code tag
+at the beginning of the file.
 
 The first line, `:import(core)` is a special declaration which imports
 all the nodes from the `core` module into the current module, _more on
-modules later_. The only node we use from the `core` module is the
-addition `+` operator.
+modules later_. The only nodes we use from the `core` module are the
+addition `+` operator and `real` operator.
 
 The line `food + electricity + water -> total` is in effect
 responsible for computing the total amount allocated and displaying it
@@ -210,7 +211,7 @@ displayed.](img/tutorial2/snap2.png)
 Notice that the total amount allocated is automatically recomputed and
 the new total is displayed in the total field.
 
-### Inline Functors
+### Implicit Functional Bindings
 
 The application built in this tutorial can be implemented more
 succinctly by replacing the `total` node with `food + electricity +
@@ -218,11 +219,12 @@ water` in the inline node declaration within the `value` attribute of
 the total `input` element.
 
 ```html
-<p><label><strong>Total:</strong> <input value="<% food + electricity + water %>" readonly></label></p>
+<p><label><strong>Total:</strong> <input value="<?@ food + electricity + water ?>" readonly></label></p>
 ```
 
-Thus functor nodes can also be specified inline as well as simple
-nodes.
+This shows that implicit bindings can involve any type of node not
+just a simple node. Any valid node declaration can appear with the
+`<?@ ... ?>` tag.
 
 ## Summary
 
