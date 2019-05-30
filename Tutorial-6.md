@@ -85,20 +85,20 @@ single expense exceeding the budget, however the application still
 reports "Within Budget".
 
 One simple way to fix this issue is to check whether the values of
-`budget`, `food`, `electricity` and `water` are greater than `0`,
-using the `case` operator. But rather than writing a `case` expression
-for each node, the parsing and validation logic can be encapsulated in
-a meta-node.
+`budget`, `food`, `electricity` and `water` are greater than or equal
+to `0`, using the `case` operator. But rather than writing a `case`
+expression for each node, the parsing and validation logic can be
+encapsulated in a meta-node.
 
-The `validate` meta-node takes a single argument `x`, attempts to
-parse an real-number from `x`, and checks that the parsed number is
-greater than or equal to zero. The error handling convention of
-indicating failure with the `fail` subnode will be followed.
+We'll create a `validate` meta-node that takes a single argument `x`,
+attempts to parse a real-number from `x`, and checks that the parsed
+number is greater than or equal to zero. The error handling convention
+of indicating failure with the `fail` subnode will be followed.
 
 The first step in the implementation of the meta-node is to parse the
-integer from the argument and return it in the `value` subnode. This
-is achieved using the `parse-real` meta-node as in the previous
-tutorial.
+real-number from the argument and return it in the `value`
+subnode. This is achieved using the `parse-real` meta-node as in the
+previous tutorial.
 
 ```
 parse-real(x) -> parse-x
@@ -148,8 +148,8 @@ validate(in-electricity) -> parse-electricity
 validate(in-water) -> parse-water
 ```
 
-The error message can also be changed to specify that a
-positive number should be entered.
+The error message can also be changed to specify that a number greater
+ than or equal to zero should be entered.
 
 ```
 "Please enter a valid number >= 0" -> error-message
