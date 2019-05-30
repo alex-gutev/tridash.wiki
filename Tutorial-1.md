@@ -3,6 +3,9 @@
 This is the first tutorial serving as an introduction to the Tridash
 language.
 
+Prior programming experience is not strictly necessary however would
+be helpful.
+
 ## Nodes
 
 A Tridash program is made up of a number of components called nodes,
@@ -72,6 +75,9 @@ user's name and displays a personalized "Hello: " message.
 This tutorial targets the JavaScript backend and makes use of HTML for
 the user interface.
 
+_Some knowledge of the basics of HTML, i.e. what tags, elements and
+attributes are, is necessary to complete this tutorial._
+
 We'll start off by creating an HTML file, called `hello-ui.html`, with
 the following contents:
 
@@ -80,10 +86,6 @@ the following contents:
 <html>
     <head>
         <title>Hello Node</title>
-        <script language="tridash">
-          self.input-name.value -> name
-          name -> self.span-name.textContent
-        </script>
     </head>
     <body>
         <h1>Tutorial 1: Hello Node</h1>
@@ -91,11 +93,17 @@ the following contents:
         <p>Hello <span id="span-name"></span></p>
     </body>
 </html>
+
+<?
+ self.input-name.value -> name
+ name -> self.span-name.textContent
+?>
 ```
 
 Most of the file is HTML boilerplate, the interesting part is within
-the Tridash `script` tag. Script tags with the language attribute
-equal to `tridash` are interpreted as Tridash code.
+the `<? .. ?>` tag. The content of this tag is interpreted as Tridash
+code. Tridash code tags can be placed almost anywhere in the file,
+we've just chosen to place it at the bottom.
 
 The Tridash code consists of two explicit binding
 declarations. Declarations are separated by a line break or a
@@ -221,8 +229,8 @@ node.
 
 ## Inline Node Declarations
 
-The above example can be implemented more succinctly by specifying the
-bindings inline.
+The above example can be implemented more succinctly by using implicit
+bindings.
 
 ```html
 <!doctype html>
@@ -232,23 +240,28 @@ bindings inline.
     </head>
     <body>
         <h1>Tutorial 1: Hello Node</h1>
-        <label>Enter your name: <input value="<% name %>"/></label>
-        <p>Hello <% name %></p>
+        <label>Enter your name: <input value="<?@ name ?>"/></label>
+        <p>Hello <?@ name @></p>
     </body>
 </html>
 ```
 
-Inline node declarations are placed between the `<%` and `%>`
-delimiters. If placed within an attribute of an element, an implicit
-two-way binding is established between the element's attribute and the
-node, appearing in the declaration. If placed within the contents of
-an HTML element, an HTML span element is placed, in the location of
-the node declaration, which is implicitly bound to the node appearing
-within the declaration.
+Implicit bindings between an HTML node and a Tridash node can be
+established using the `<?@ declaration ?>` tag. This is similar to the
+Tridash code tag, seen earlier, however an implicit binding is
+established between the nodes appearing in the tag and the HTML node
+in which the tag appears.
 
-With inline node declarations it is not necessary to give the HTML
-elements unique ID's unless they will be referenced from within
-Tridash code. In the above example they have been omitted.
+If the tag appears placed within an attribute of an element, an
+implicit two-way binding is established between the element's
+attribute and the node, appearing in the tag. If the tag appears
+outside an attribute, an HTML element is created in its place, and a
+binding is established between the node appearing in the tag, and the
+content of the element (referenced as `textContent` from Tridash).
+
+With implicit bindings it is not necessary to give the HTML elements
+unique ID's unless they will be referenced from within Tridash
+code. In the above example they have been omitted.
 
 ***
 
