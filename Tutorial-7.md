@@ -6,10 +6,10 @@ referenced from inside a meta-node.
 Recall from [Tutorial 4](tutorial-4), that any node declared inside
 the body of a meta-node is local to the scope of the body, even if it
 has the same name as a node in the global scope. This leaves us with
-no way to reference the non-local node, from within the body of a
+no way to reference a non-local node, from within the body of a
 meta-node, which is not passed as an argument. Being able to reference
-node defined in an outer scope is particularly useful for application
-values or global parameters.
+a node defined in an outer scope is particularly useful for
+application preferences or global parameters.
 
 ## Referencing Non-Local Nodes
 
@@ -65,7 +65,7 @@ So far we have a basic working budgeting application. However the
 colors used to indicate within budget and budget exceeded are
 hard-coded. While red and green are good choices in the general case,
 the user may prefer different colors are would like to adjust the
-saturation and brightness of the colours.
+saturation and luminance of the colours.
 
 Before we begin let's encapsulate colors in a meta-node, with each of
 the components as subnodes.
@@ -105,12 +105,12 @@ make-hsl(c) :
     "hsl(" + c.hue + "," + c.saturation + "%," + c.luminance + "%)"
 ```
 
-To clean up the code further, it is beneficial if the interpolation of
-the colors is performed inside a meta-node rather than having it
-littering the global scope. We'll create a meta-node `compute-color`
-which takes as arguments the total expenses and budget and computes
-the interpolated color. The two colors are not passed as arguments,
-rather they will be assumed to be stored in the global meta-nodes
+To further clean up the code, the interpolation of the colors will be
+performed inside a meta-node rather than having it littered all over
+the global scope. We'll create a meta-node `compute-color` which takes
+as arguments the total expenses and budget and computes the
+interpolated color. The two colors are not passed as arguments, rather
+they will be assumed to be stored in the global meta-nodes
 `in-budget-color`, the within budget color, and `out-budget-color`,
 the budget exceeded color.
 
@@ -123,9 +123,9 @@ compute-color(total, budget) : {
 
 The two colors are referenced using the outer node `..` operator.
 
-_This a rather contrived example since the two colors could have easily
-been passed as arguments, and in-fact it would have resulted in
-cleaner and more reusable code, however this example suffices
+_This a rather contrived example since the two colors could have
+easily been passed as arguments, and in-fact it would have resulted in
+cleaner and more reusable code, however this example suffices in
 demonstrating outer node references._
 
 Finally let's give the `in-budget-color` and `out-budget-color` nodes
@@ -162,12 +162,12 @@ Color(240, 100, 50) -> in-budget-color
 ![Snapshot with within budget color changed to
 blue.](img/tutorial7/snap1.png)
 
-This version of the application does not present new features over the
-previous version however presents a significant improvement in the
+This version of the application does not any present new features over
+the previous version however presents a significant improvement in the
 maintainability of the code. In this version, the location in the
 code, in which the colors are defined is clearly visible. Changing of
-the colors is much easier than in the previous version where to change
-the colors you would have to modify this segment of code:
+the colors is much easier than in the previous version where, to
+change the colors, you would have to modify this segment of code:
 
 ```
 make-hsl(
@@ -180,9 +180,10 @@ make-hsl(
 From here it isn't clear which arguments of the `lerp` meta-node
 correspond to the within budget color and the exceeded budget
 color. Someone who isn't familiar with the color interpolation logic
-might not know what `lerp`, and may accidentally introduce a
-bug. Furthermore the new version allows the two colors to have
-different saturation and luminance components.
+might not know what `lerp` is, and may accidentally introduce a
+bug. Furthermore in the previous version the "Within Budget" and
+"Budget exceeded" could not have different values for the saturation
+and luminance components.
 
 ## Application Preferences Interface
 
@@ -207,13 +208,13 @@ colors:
    `min="0"` and `max="100"`, as saturation and luminance values are
    percentages.
 
-Now we need to bind the sliders to the color components. This can by
-binding to the `value` attribute of the sliders using inline
+Now we need to bind the sliders to the color components. This can be
+done by binding to the `value` attribute of the sliders using implicit
 bindings. For example, this will bind the hue slider to the hue
 component of the "Within budget" color:
 
 ```html
-<input type="range" min="0" max="360" value="<% int(in-budget-color.hue) %>">
+<input type="range" min="0" max="360" value="<?@ int(in-budget-color.hue) ?>">
 ```
 
 The value of the slider is bound to `int(in-budget-color.hue)` in
@@ -234,8 +235,8 @@ Add the following two elements somewhere:
 <div style="display: inline-block; width: 2em; height: 2em; vertical-align: middle" id="out-budget-preview"></div>
 ```
 
-The `display: inline-block` style attribute simply sets the element to
-be displayed as a fixed size block inline with text. `width` and
+The `display: inline-block` style attribute simply causes the element
+to be displayed as a fixed size block inline with text. `width` and
 `height` set the size of the block and `vertical-align: middle`
 centers the element vertically on the line of text.
 
@@ -243,7 +244,7 @@ Bindings to individual style attributes cannot be established inline,
 and thus the elements are given ID's in order to establish the
 bindings explicitly:
 
-Add the following to the Tridash script tag
+Add the following to the Tridash code tag
 
 ```
 make-hsl(in-budget-color) -> self.in-budget-preview.style.backgroundColor
@@ -264,15 +265,15 @@ The following is the full Preferences UI code (excluding the explicit bindings):
   <summary>Preferences</summary>
   <div>
     <strong>Within Budget Color: <div style="display: inline-block; width: 2em; height: 2em; vertical-align: middle" id="in-budget-preview"></div></strong>
-    <p>Hue: <input id="in-budget-hue" type="range" min="0" max="360" value="<% int(in-budget-color.hue) %>" /></p>
-    <p>Saturation: <input id="in-budget-saturation" type="range" min="0" max="100" value="<% int(in-budget-color.saturation) %>" /></p>
-    <p>Luminance: <input id="in-budget-luminance" type="range" min="0" max="100" value="<% int(in-budget-color.luminance) %>" /></p>
+    <p>Hue: <input id="in-budget-hue" type="range" min="0" max="360" value="<?@ int(in-budget-color.hue) ?>" /></p>
+    <p>Saturation: <input id="in-budget-saturation" type="range" min="0" max="100" value="<?@ int(in-budget-color.saturation) ?>" /></p>
+    <p>Luminance: <input id="in-budget-luminance" type="range" min="0" max="100" value="<?@ int(in-budget-color.luminance) ?>" /></p>
   </div>
   <div>
     <strong>Budget Exceeded Color: <div style="display: inline-block; width: 2em; height: 2em; vertical-align: middle" id="out-budget-preview"></div></strong>
-    <p>Hue: <input id="out-budget-hue" type="range" min="0" max="360" value="<% int(out-budget-color.hue) %>"></p>
-    <p>Saturation: <input id="out-budget-saturation" type="range" min="0" max="100" value="<% int(out-budget-color.saturation) %>"></p>
-    <p>Luminance: <input id="out-budget-luminance" type="range" min="0" max="100" value="<% int(out-budget-color.luminance) %>"></p>
+    <p>Hue: <input id="out-budget-hue" type="range" min="0" max="360" value="<?@ int(out-budget-color.hue) ?>"></p>
+    <p>Saturation: <input id="out-budget-saturation" type="range" min="0" max="100" value="<?@ int(out-budget-color.saturation) ?>"></p>
+    <p>Luminance: <input id="out-budget-luminance" type="range" min="0" max="100" value="<?@ int(out-budget-color.luminance) ?>"></p>
   </div>
 </details>
 ```
@@ -322,12 +323,6 @@ syntax:
 
 where `node` can be any node identifier including a functor node.
 
-**Note:** The node identifier in an `:attribute` declaration does not
-count as a reference and thus the node will not be created
-automatically. If `node` does not name any node, a semantic error is
-signalled. `:attribute` declarations have to follow a declaration
-containing `node`, the simplest of which is `node`.
-
 The `urgent` attribute of HTML nodes controls whether the node's value
 is updated at each change in the element or only after changes are
 committed by the user.
@@ -343,31 +338,16 @@ following id's to the sliders:
   - `out-budget-saturation` - Budget exceeded saturation.
   - `out-budget-luminance` - Budget exceeded luminance.
 
-Add the following Tridash `script` tag after the sliders:
+Add the following to the Tridash code tag:
 
 ```html
-<script language="tridash">
-  :attribute(self.in-budget-hue.value, urgent, 1)
-  :attribute(self.in-budget-saturation.value, urgent, 1)
-  :attribute(self.in-budget-luminance.value, urgent, 1)
+:attribute(self.in-budget-hue.value, urgent, 1)
+:attribute(self.in-budget-saturation.value, urgent, 1)
+:attribute(self.in-budget-luminance.value, urgent, 1)
 
-  :attribute(self.out-budget-hue.value, urgent, 1)
-  :attribute(self.out-budget-saturation.value, urgent, 1)
-  :attribute(self.out-budget-luminance.value, urgent, 1)
-</script>
-```
-
-**Note**: This has to be added in a script tag after the sliders as
-the `:attribute` declaration does not create a node if it does not
-already exist, and HTML nodes are only created after the HTML elements
-have been processed. Alternatively you can place the entire
-application source in a script tag below the file, or declare the
-nodes prior to the attribute declarations as follows:
-
-```
-self.in-budget-hue.value
-self.in-budget-saturation.value
-....
+:attribute(self.out-budget-hue.value, urgent, 1)
+:attribute(self.out-budget-saturation.value, urgent, 1)
+:attribute(self.out-budget-luminance.value, urgent, 1)
 ```
 
 Try it out, the colors will now update while the sliders are being
