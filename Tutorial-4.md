@@ -1,7 +1,7 @@
 # Writing your own functions
 
 In this tutorial you'll learn how to create your own functions, which
-can be used in functional bindings. Another factor which distinguishes
+can be used in functional bindings. Another feature which distinguishes
 Tridash from frameworks/toolkits, which offer bindings, is that new
 functions can be written in the same language, as the language in
 which the bindings are declared, rather than having to be implemented
@@ -146,6 +146,9 @@ color space as it provides better results._
 make-hsl(h, s, l) :
    "rgb(" + h + "," + s + "%," + l + "%)"
 ```
+
+_The `+` operator when applied to strings concatenates the strings
+together._
 
 The next step is to compute the interpolation coefficient `alpha`
 based on where the total sum lies between zero and the budget.
