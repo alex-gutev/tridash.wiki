@@ -130,6 +130,10 @@ module is a namespace in which nodes are contained. A node with
 identifier `x` in module `mod1` is a distinct node from the node `x`
 in `mod2`, even though the two nodes have the same identifiers.
 
+_We've already made use of a builtin module, the `core` module which
+contains the `int`, `real`, `parse-real`, `parse-int` meta-nodes, all
+the arithmetic operators and the comparison operators._
+
 ### Creating Modules
 
 Modules are created with the `:module` operator which has the
@@ -344,11 +348,10 @@ It doesn't make sense to keep the UI in a separate module from the
 application logic, as the UI is designed specifically for the
 application, thus we'll add the HTML nodes to the `budget-app`
 module. To do so we need to add `:module(budget-app)` to the top of
-the Tridash script tag at the beginning of the `ui.html` file. There
-is no need to import the `core` or `util` modules again, as they have
+the Tridash code tag at the beginning of the `ui.html` file. There is
+no need to import the `core` or `util` modules again, as they have
 already been imported into the `budget-app` module, in the `app.trd`
-file, provided this file appears before `ui.html` in the sources
-list.
+file, provided this file appears before `ui.html` in the sources list.
 
 This ensures that the HTML nodes processed in the file are added to
 the `budget-app` module instead of the `init` module however the HTML
