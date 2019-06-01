@@ -114,6 +114,11 @@ desirable. It is desirable to leave it up to the code making use of
 `validate` to determine whether values should be updated if `validate`
 fails.
 
+_In the next release you'll be able to control, you'll be able to
+control up to which point in the path value updating is
+suppressed. This will allow you to use the `?->` operator from inside
+meta-nodes._
+
 The next step is to perform the actual validation, i.e. to indicate
 failure if `x` is less than `0`. Failure should also be indicated if
 `parse-real` failed thus the `self.fail` node should be true if either
