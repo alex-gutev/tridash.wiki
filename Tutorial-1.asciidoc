@@ -1,4 +1,19 @@
-# Hello Node
+= Hello Node =
+:AUTHOR: Alexander Gutev
+:EMAIL: <alex.gutev@gmail.com>
+:Revision: v0.4
+:imagesdir: img/tutorial1/
+:icons: font
+:idprefix:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:caution-caption: :fire:
+:important-caption: :exclamation:
+:warning-caption: :warning:
+endif::[]
+
 
 This is the first tutorial serving as an introduction to the Tridash
 language.
@@ -6,12 +21,13 @@ language.
 Prior programming experience is not strictly necessary however would
 be helpful.
 
+[TIP]
+====
 The full source code for this tutorial and the following tutorials is
-available at:
+available at: https://github.com/alex-gutev/tridash-tutorials
+====
 
-<https://github.com/alex-gutev/tridash-tutorials>
-
-## Nodes
+== Nodes ==
 
 A Tridash program is made up of a number of components called nodes,
 which are loosely analogous to variables in other languages. Each node
@@ -32,18 +48,16 @@ The following are examples of valid node identifiers:
 - `node1`
 - `1node`
 
-
-## Bindings
+== Bindings
 
 A node can be bound to another node in order to track changes to the
 node's value. Bindings can be established explicitly using the `->`
-operator, or implicitly (more on this in the next section).
+operator, or implicitly (_more on this in the next section_).
 
-Example:
-
-```
+.Example
+--------------------------------------------------
 a -> b
-```
+--------------------------------------------------
 
 In the above example, a binding is established between node `a` and
 node `b`. The result is that when the value of `a` changes, the value
@@ -61,18 +75,18 @@ value of `a` is not updated when the value of `b` changes.
 
 If a binding in the reverse direction is also established:
 
-```
+--------------------------------------------------
 b -> a
-```
+--------------------------------------------------
 
 the binding becomes a two-way binding and the value of each node is
 updated when the value of the other node changes.
 
-**Note:** The spaces between the node identifiers and the bind `->`
-operator are mandatory since `a&#8209;>b` is interpreted as a single node
+IMPORTANT: The spaces between the node identifiers and the bind `->`
+operator are mandatory since `a->b` is interpreted as a single node
 identifier.
 
-## First Application
+== First Application
 
 In this tutorial we will build a simple application which asks for the
 user's name and displays a personalized "Hello: " message.
@@ -80,13 +94,15 @@ user's name and displays a personalized "Hello: " message.
 This tutorial targets the JavaScript backend and makes use of HTML for
 the user interface.
 
-_Some knowledge of the basics of HTML, i.e. what tags, elements and
-attributes are, is necessary to complete this tutorial._
+NOTE: Some knowledge of the basics of HTML, i.e. what tags, elements
+and attributes are, is necessary to complete this tutorial.
 
 We'll start off by creating an HTML file, called `hello-ui.html`, with
 the following contents:
 
-```html
+.hello-ui.html
+[source,html]
+--------------------------------------------------
 <!doctype html>
 <html>
     <head>
@@ -103,7 +119,7 @@ the following contents:
  self.input-name.value -> name
  name -> self.span-name.textContent
 ?>
-```
+--------------------------------------------------
 
 Most of the file is HTML boilerplate, the interesting part is within
 the `<? .. ?>` tag. The content of this tag is interpreted as Tridash
@@ -114,10 +130,11 @@ The Tridash code consists of two explicit binding
 declarations. Declarations are separated by a line break or a
 semicolon `;`.
 
-```
+.Tridash Code
+--------------------------------------------------
 self.input-name.value -> name
 name -> self.span-name.textContent
-```
+--------------------------------------------------
 
 The first declaration binds the `self.input-name.value` node to the `name`
 node.
@@ -158,13 +175,14 @@ The application we've just written, simply prompts the user for
 his/her name and displays "Hello " followed by the user's name
 directly below the prompt. Let's try it out to see if it works.
 
-### Building
+=== Building
 
 Run the following command to build the application:
 
-```sh
+[source,shell]
+--------------------------------------------------
 tridashc hello-ui.html : node-name=ui -o hello.html -p type=html -p main-ui=ui
-```
+--------------------------------------------------
 
 That looks complicated, let's simplify it a bit.
 
@@ -182,8 +200,9 @@ for the source file `hello-ui.html`. The `node-name` option sets the
 identifier of the node, with which, the contents of the HTML file can
 be referenced later. In effect a special HTML component node `ui` is
 created, which serves to reference the HTML contents of the file.
-_The `self` node, when occurring within an HTML, references the HTML
-component node of the current file_.
+
+NOTE: The `self` node, when occurring within an HTML, references the HTML
+component node of the current file.
 
 The `-p option=value` command-line options sets various options
 related to the compilation output. The first option `type`, sets the
@@ -200,17 +219,16 @@ option, of the HTML component node containing the contents of the
 If all went well a `hello.html` file should have been created in the
 same directory, after running the command.
 
-### Running The Application
+=== Running The Application
 
 Open the `hello.html` file in a web-browser with JavaScript
 enabled. You should see something similar to the following:
 
-![Initial snapshot of application showing name prompt.](img/tutorial1/snap1.png)
+image:snap1.png[Snapshot: Name Prompt]
 
 Try entering some text in the text field, and press enter afterwards:
 
-![Snapshot after entering "John" in the text field. The message "Hello
-John" is displayed below the prompt.](img/tutorial1/snap2.png)
+image:snap2.png[Snapshot: "John" entered in text field. "Hello John" displayed below the prompt.]
 
 Notice that the text entered appears next to the "Hello " message
 underneath the text field. This is due to the binding of the text
@@ -219,9 +237,7 @@ contents of the `span` element placed adjacent to the "Hello " text.
 
 Now try changing the text entered in the text field:
 
-![Snapshot after changing the text to "John Doe", showing that the
-message beneath the prompt changes to "Hello John
-Doe".](img/tutorial1/snap3.png)
+image:snap3.png[Snapshot: "John Doe" entered in text field. "Hello John Doe" displayed below the prompt.]
 
 The text next to "Hello " changes to match the contents of the text
 field. This demonstrates the automatic updating of a node's state when
@@ -232,12 +248,14 @@ the `name` node is updated to the text entered in the field, and the
 state of `span` element is updated to match the state of the `name`
 node.
 
-## Inline Node Declarations
+== Inline Node Declarations
 
-The above example can be implemented more succinctly by using implicit
-bindings.
+The application in this tutorial can be implemented more succinctly by
+using implicit bindings.
 
-```html
+.hello-ui.html
+[source,html]
+--------------------------------------------------
 <!doctype html>
 <html>
     <head>
@@ -249,7 +267,7 @@ bindings.
         <p>Hello <?@ name @></p>
     </body>
 </html>
-```
+--------------------------------------------------
 
 Implicit bindings between an HTML node and a Tridash node can be
 established using the `<?@ declaration ?>` tag. This is similar to the
@@ -268,6 +286,6 @@ With implicit bindings it is not necessary to give the HTML elements
 unique ID's unless they will be referenced from within Tridash
 code. In the above example they have been omitted.
 
-***
+---
 
-Next: [Tutorial 2: Functional Bindings](tutorial-2)
+Next: link:tutorial-2[Tutorial 2: Functional Bindings]
