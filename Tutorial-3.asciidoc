@@ -188,7 +188,7 @@ numbers in the snapshot above.
 
 Now try increasing the budget:
 
-image:snap2.png:["Snapshot: Budget increased to 400. Within Budget
+image:snap2.png["Snapshot: Budget increased to 400. Within Budget
 displayed."]
 
 The message changes to "Within Budget.". This demonstrates that the
