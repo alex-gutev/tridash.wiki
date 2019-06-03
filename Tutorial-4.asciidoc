@@ -72,8 +72,8 @@ last node in the body.
 add(x, y) : x + y
 --------------------------------------------------
 
-NOTE: The line beginning with `#` is a comment. Comments are preceded
-by a `#` and extend till the end of the line.
+NOTE: The line beginning with `+#+` is a comment. Comments are
+preceded by a `+#+` and extend till the end of the line.
 
 In the example, above, a meta-node `add` is declared which takes two
 arguments, bound to the local nodes `x` and `y`. The function body
