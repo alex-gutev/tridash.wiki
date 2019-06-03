@@ -54,6 +54,7 @@ amount allocated.
 Begin with the following `ui.html` file:
 
 .ui.html
+[source, html]
 --------------------------------------------------
 <?
  :import(core)
