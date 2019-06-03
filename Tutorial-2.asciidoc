@@ -1,4 +1,18 @@
-# Functional Bindings
+= Functional Bindings =
+:AUTHOR: Alexander Gutev
+:EMAIL: <alex.gutev@gmail.com>
+:Revision: v0.4
+:imagesdir: img/tutorial2/
+:icons: font
+:idprefix:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:caution-caption: :fire:
+:important-caption: :exclamation:
+:warning-caption: :warning:
+endif::[]
 
 The bindings in the previous tutorial were pretty boring and
 limited. Whatever was entered in the text field was simply displayed,
@@ -10,7 +24,8 @@ node. Moreover these bindings can be established in Tridash itself
 without having to implement "transformer" or "converter"
 interfaces/subclasses in a lower-level language.
 
-## Simple Budgeting Application
+
+== Simple Budgeting Application ==
 
 In this tutorial we'll be implementing a very basic budgeting
 application. The following are the desired features:
@@ -29,7 +44,8 @@ application. The following are the desired features:
 We'll start with a very basic version and incrementally add features
 and improve it.
 
-### First Version
+
+=== First Version ===
 
 In the first version we'll focus on the first two features, allocating
 an amount of money to different expenses and computing the total
@@ -37,7 +53,8 @@ amount allocated.
 
 Begin with the following `ui.html` file:
 
-```html
+.ui.html
+--------------------------------------------------
 <?
  :import(core)
 
@@ -57,7 +74,7 @@ Begin with the following `ui.html` file:
       <p><label><strong>Total:</strong> <input value="<?@ total ?>" readonly></label></p>
     </body>
 </html>
-```
+--------------------------------------------------
 
 A lot is going on here, lets focus on the body of the HTML file for
 now.
@@ -70,13 +87,15 @@ nodes `real(food)`, `real(electricity)`, `real(water)` and `total`
 respectively.
 
 The `total` node is a simple node, similar to the nodes seen in the
-previous tutorial. The remaining nodes are examples of `functor`
-nodes. A functor node consists of an expression, with an operator
-applied to zero or more arguments.
+previous tutorial.
 
-```
+The remaining nodes are examples of `functor` nodes. A functor node
+consists of an expression comprising an operator applied to zero or
+more arguments.
+
+--------------------------------------------------
 operator(argument1, argument2, ...)
-```
+--------------------------------------------------
 
 A binding is established between each of the arguments and the functor
 node. Whenever the value of one of the arguments changes, the
@@ -137,9 +156,9 @@ total is displayed in the text field next to "Total: ". The total
 amount, itself, is updated, whenever the amount in one of the "Food:
 ", "Electricity: " or "Water: " text fields is changed by the user.
 
-### Let's try it out
+=== Let's try it out ===
 
-#### Build Configuration File
+==== Build Configuration File ====
 
 To simplify the build command, the build options will be specified in
 a build configuration file.
@@ -148,9 +167,11 @@ The build configuration file contains the list of sources, along with
 the source-specific options, and the output options in YAML syntax
 _(see <https://yaml.org> for details)_.
 
-Create the following `build.yml` file:
+Create the following `build.yaml` file:
 
-```yaml
+.build.yml
+[source, yaml]
+--------------------------------------------------
 sources:
   - path: ui.html
     node-name: ui
@@ -159,7 +180,7 @@ output:
   path: app.html
   type: html
   main-ui: ui
-```
+--------------------------------------------------
 
 The outer structure of the file is a dictionary with two entries
 `sources` and `output`.
@@ -178,61 +199,59 @@ previous tutorial, `type=html` and `main-ui=ui`.
 
 To build from a build configuration file run the following command:
 
-```sh
+[source, shell]
+--------------------------------------------------
 tridashc -b build.yml
-```
+--------------------------------------------------
 
 The `-b` option specifies the path to the build configuration file
 containing the build options. All other command line options are
 ignored when this option is specified.
 
-#### Running the Application
+==== Running the Application ====
 
 Open the `app.html` file in a web browser, and enter some
 numbers in the text fields:
 
-![Snapshot of application after entering some numbers in each field,
-with the total sum displayed in the total
-field.](img/tutorial2/snap1.png)
+image:snap1.png["Snapshot: 100, 300, 500 entered in expense fields. 900 displayed in total."]
 
 Notice that the total is computed and displayed in the text field next
 to "Total: ".
 
-_Until you enter a number in all fields you will see `NaN` as the
+NOTE: Until you enter a number in all fields you will see `NaN` as the
 output total. This will be fixed in the following tutorials when error
-handling is introduced._
+handling is introduced.
 
 Now try changing some of the amounts allocated:
 
-![Snapshot after changing some of the allocated amounts, demonstrating
-that the total sum is recomputed and the new sum is
-displayed.](img/tutorial2/snap2.png)
+image:snap2.png["Snapshot: Electricity changed to 350. New total 950 displayed."]
 
 Notice that the total amount allocated is automatically recomputed and
 the new total is displayed in the total field.
 
-### Implicit Functional Bindings
+=== Implcit Functional Bindings ===
 
 The application built in this tutorial can be implemented more
 succinctly by replacing the `total` node with `food + electricity +
 water` in the inline node declaration within the `value` attribute of
 the total `input` element.
 
-```html
+[source, html]
+--------------------------------------------------
 <p><label><strong>Total:</strong> <input value="<?@ food + electricity + water ?>" readonly></label></p>
-```
+--------------------------------------------------
 
 This shows that implicit bindings can involve any type of node not
-just a simple node. Any valid node declaration can appear with the
+just a simple node. Any valid node declaration can appear within a
 `<?@ ... ?>` tag.
 
-## Summary
+== Summary
 
 In this tutorial you learned how to create bindings involving a
 function of the values of two or more nodes. Whenever the value of one
 of the argument nodes changes, the expression is re-evaluated to
 compute the new value of the node.
 
-***
+---
 
-Next: [Tutorial 3: Conditional Bindings](tutorial-3)
+Next: link:tutorial-3[Tutorial 3: Conditional Bindings]
