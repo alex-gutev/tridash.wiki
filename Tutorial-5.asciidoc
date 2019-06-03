@@ -35,8 +35,8 @@ To address point 1. there is a builtin meta-node `parse-real`, which
 attempts to parse a real-valued number from its argument. Instances of
 the meta-node contain two subnodes:
 
-   - `value`:: containing the parsed value if successful.
-   - `fail`:: true if there was an error parsing a numeric value from
+   `value`:: containing the parsed value if successful.
+   `fail`:: true if there was an error parsing a numeric value from
      the argument, false if parsing was successful.
 
 Thus to obtain the actual parsed numeric value, the `value` subnode,
@@ -51,7 +51,7 @@ However it also has to be checked that parsing was successful, which
 is done by checking whether the `fail` subnode is true. Thus to avoid
 having `x` evaluate to `NaN`, the value of `fail` can be checked, and
 only if it is false will `x` evaluate to the value of
-`parse-int(input).value`, otherwise it will evaluate to some "default"
+`parse-real(input).value`, otherwise it will evaluate to some "default"
 value, e.g. `0`. This can achieved using the `case` functor:
 
 --------------------------------------------------
@@ -68,7 +68,7 @@ NOTE: The `not` meta-node is the logical negation of its argument.
 At a first glance this should suffice in solving the first issue with
 our application, however checking the result of parsing for each text
 entry is tedious. In-fact we had to create a whole new node
-`parse-input` to avoid having to type `parse-int(input)` multiple
+`parse-input` to avoid having to type `parse-real(input)` multiple
 times. Furthermore, `0` is not exactly an appropriate "default" value,
 as this will cause the value of the total to change, which is not
 desired. What is desired is for the total and the message to only be
@@ -94,16 +94,16 @@ value of `x` will not trigger changes in the value of `y`.
 This can be utilized to fix the first issue in the following manner:
 
 --------------------------------------------------
-parse-real(input) -> parse-input
-not(parse-input.fail) -> (parse-input.value -> x)
+parse-real(input) -> parse-input not(parse-input.fail) ->
+(parse-input.value -> x)
 --------------------------------------------------
 
 This is such a common idiom that a special macro operator `+?->+` is
 provided that is equivalent to the above.
 
-NOTE: `case` and `+?->+` are implemented as macro nodes which expand to
-declarations involving the language primitives. The ability to add
-user-defined macro-nodes will be added in a future release.
+NOTE: `case` and `+?->+` are implemented as macro nodes which expand
+to declarations involving the language primitives. The ability to add
+user-defined macro nodes will be added in a future release.
 
 Thus the above can be rewritten as:
 
