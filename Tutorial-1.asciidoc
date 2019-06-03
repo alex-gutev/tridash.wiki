@@ -51,7 +51,7 @@ The following are examples of valid node identifiers:
 == Bindings
 
 A node can be bound to another node in order to track changes to the
-node's value. Bindings can be established explicitly using the `->`
+node's value. Bindings can be established explicitly using the `+->+`
 operator, or implicitly (_more on this in the next section_).
 
 .Example
@@ -64,9 +64,9 @@ node `b`. The result is that when the value of `a` changes, the value
 of `b` is automatically updated to match the value of `a`. This kind
 of binding is known as a simple binding, since a node is simply set to
 the value of another node. Node `a` is referred to as a dependency
-node of `b`, since `b`'s value depends on the value of `a` and `b` is
-referred to as an observer node of `a` since it actively observes its
-value.
+node of `b`, since ``b``'s value depends on the value of `a`, and `b`
+is referred to as an observer node of `a` since it actively observes
+its value.
 
 The binding established in the example, above, is one-way, since data
 flows only from `a` to `b` and not from `b` to `a`. This means that
@@ -82,8 +82,8 @@ b -> a
 the binding becomes a two-way binding and the value of each node is
 updated when the value of the other node changes.
 
-IMPORTANT: The spaces between the node identifiers and the bind `->`
-operator are mandatory since `a->b` is interpreted as a single node
+IMPORTANT: The spaces between the node identifiers and the bind `+->+`
+operator are mandatory since `+a->b+` is interpreted as a single node
 identifier.
 
 == First Application
@@ -201,8 +201,8 @@ identifier of the node, with which, the contents of the HTML file can
 be referenced later. In effect a special HTML component node `ui` is
 created, which serves to reference the HTML contents of the file.
 
-NOTE: The `self` node, when occurring within an HTML, references the HTML
-component node of the current file.
+NOTE: The `self` node, when occurring within an HTML file, references
+the HTML component node of the current file.
 
 The `-p option=value` command-line options sets various options
 related to the compilation output. The first option `type`, sets the
@@ -250,8 +250,8 @@ node.
 
 == Inline Node Declarations
 
-The application in this tutorial can be implemented more succinctly by
-using implicit bindings.
+The application in this tutorial can be implemented much more
+succinctly by using implicit bindings.
 
 .hello-ui.html
 [source,html]
