@@ -13,7 +13,7 @@ Visit [Installation](Installation) for installation instructions.
 
 ### Tutorials
 
-**Note**: These tutorials are out of date and do not work on version 0.5. An updated set of tutorials will be added to the project [website](https://alex-gutev.github.io/tridash/) shortly
+**Note**: These tutorials are out of date and do not work on version 0.5. An updated set of tutorials will be added to the project [website](https://alex-gutev.github.io/tridash/) shortly.
 
 1. [Hello Node](tutorial-1)
 2. [Functional Bindings](tutorial-2)
